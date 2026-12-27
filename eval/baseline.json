@@ -1,0 +1,155 @@
+{
+ "2026-10/field": {
+  "images": 10,
+  "labelled_mushrooms": 7,
+  "tp": 5,
+  "fp": 2,
+  "fn": 2,
+  "precision": 0.714,
+  "recall": 0.714,
+  "view_accuracy": 0.8,
+  "size_accuracy": 1.0,
+  "people_accuracy": 1.0,
+  "decisions": {
+   "noone": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "tn": 3
+   },
+   "free2": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "tn": 3
+   }
+  },
+  "failures": [
+   "oct_02_popup: 畫面判斷錯，應為 other，偵測為 map",
+   "oct_04: 漏抓 normal 人數1 @(893,444)",
+   "oct_05: 誤報 normal @(281,532)",
+   "oct_06: 漏抓 normal 人數1 @(898,1648)",
+   "oct_08_walkview: 畫面判斷錯，應為 other，偵測為 map",
+   "oct_08_walkview: 誤報 normal @(444,324)"
+  ]
+ },
+ "2026-10/reference": {
+  "images": 4,
+  "labelled_mushrooms": 6,
+  "tp": 4,
+  "fp": 1,
+  "fn": 2,
+  "precision": 0.8,
+  "recall": 0.667,
+  "view_accuracy": 1.0,
+  "size_accuracy": 1.0,
+  "people_accuracy": 0.5,
+  "decisions": {
+   "noone": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "tn": 2
+   },
+   "free2": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "tn": 2
+   }
+  },
+  "failures": [
+   "oct_11: 漏抓 giant 人數4 @(915,1371)",
+   "oct_12: 誤報 normal @(541,1439)",
+   "oct_12: 人數錯，應為 0，偵測為 None @(398,976)",
+   "oct_12: 人數錯，應為 0，偵測為 None @(447,992)",
+   "oct_13: 漏抓 normal 人數4 @(232,1689)"
+  ]
+ },
+ "2026-11/calibration": {
+  "images": 3,
+  "labelled_mushrooms": 10,
+  "tp": 8,
+  "fp": 0,
+  "fn": 2,
+  "precision": 1.0,
+  "recall": 0.8,
+  "view_accuracy": 1.0,
+  "size_accuracy": 1.0,
+  "people_accuracy": 1.0,
+  "decisions": {
+   "noone": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0
+   },
+   "free2": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0
+   }
+  },
+  "failures": [
+   "nov_03: 漏抓 normal 人數4 @(356,869)",
+   "nov_03: 漏抓 normal 人數1 @(419,1164)"
+  ]
+ },
+ "2026-12/calibration": {
+  "images": 2,
+  "labelled_mushrooms": 4,
+  "tp": 4,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "view_accuracy": 1.0,
+  "size_accuracy": 1.0,
+  "people_accuracy": 1.0,
+  "decisions": {
+   "noone": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0
+   },
+   "free2": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0
+   }
+  },
+  "failures": []
+ },
+ "2026-12/field": {
+  "images": 3,
+  "labelled_mushrooms": 9,
+  "tp": 9,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "view_accuracy": 1.0,
+  "size_accuracy": 1.0,
+  "people_accuracy": 0.889,
+  "decisions": {
+   "noone": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 1
+   },
+   "free2": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 1
+   }
+  },
+  "failures": [
+   "dec_02: 人數錯，應為 8，偵測為 None @(978,1158)"
+  ]
+ }
+}

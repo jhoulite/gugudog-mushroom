@@ -1,0 +1,501 @@
+{
+ "schema": 1,
+ "coordinate_width": 1080,
+ "labelled_by": "Claude 看圖標註，尚待人工複核",
+ "labelled_on": "2026-12-26",
+ "events": {
+  "2026-10": {
+   "profile": null
+  },
+  "2026-11": {
+   "profile": "profiles/2026-11.json"
+  },
+  "2026-12": {
+   "profile": "profiles/2026-12.json"
+  }
+ },
+ "cases": [
+  {
+   "id": "oct_01",
+   "image": "images/oct_01.png",
+   "event": "2026-10",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 384,
+     "y": 1620,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [],
+   "note": ""
+  },
+  {
+   "id": "oct_02_popup",
+   "image": "images/oct_02_popup.png",
+   "event": "2026-10",
+   "origin": "field",
+   "view": "other",
+   "mushrooms": [],
+   "ignore": [],
+   "note": "遊戲通知彈窗蓋住地圖"
+  },
+  {
+   "id": "oct_03",
+   "image": "images/oct_03.png",
+   "event": "2026-10",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 137,
+     "y": 263,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [],
+   "note": "左緣另有一顆普通藍菇"
+  },
+  {
+   "id": "oct_04",
+   "image": "images/oct_04.png",
+   "event": "2026-10",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 893,
+     "y": 444,
+     "size": "normal",
+     "people": 1
+    },
+    {
+     "x": 921,
+     "y": 1452,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [],
+   "note": "另有一顆普通黃菇"
+  },
+  {
+   "id": "oct_05",
+   "image": "images/oct_05.png",
+   "event": "2026-10",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 879,
+     "y": 1468,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [],
+   "note": "另有普通紅菇(1人)、紫菇、粉菇"
+  },
+  {
+   "id": "oct_06",
+   "image": "images/oct_06.png",
+   "event": "2026-10",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 556,
+     "y": 1078,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 898,
+     "y": 1648,
+     "size": "normal",
+     "people": 1
+    }
+   ],
+   "ignore": [],
+   "note": "另有一顆普通紫菇"
+  },
+  {
+   "id": "oct_07_clipped",
+   "image": "images/oct_07_clipped.png",
+   "event": "2026-10",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [],
+   "ignore": [
+    {
+     "x": 978,
+     "y": 1531,
+     "why": "右緣裁切，人數看不到"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "oct_08_walkview",
+   "image": "images/oct_08_walkview.png",
+   "event": "2026-10",
+   "origin": "field",
+   "view": "other",
+   "mushrooms": [],
+   "ignore": [],
+   "note": "3D 步行視角，不是鳥瞰地圖"
+  },
+  {
+   "id": "oct_09_gpsapp",
+   "image": "images/oct_09_gpsapp.png",
+   "event": "2026-10",
+   "origin": "field",
+   "view": "other",
+   "mushrooms": [],
+   "ignore": [],
+   "note": "別的 App"
+  },
+  {
+   "id": "oct_10_dialog",
+   "image": "images/oct_10_dialog.png",
+   "event": "2026-10",
+   "origin": "field",
+   "view": "other",
+   "mushrooms": [],
+   "ignore": [],
+   "note": "別的 App 的彈窗"
+  },
+  {
+   "id": "oct_11",
+   "image": "images/oct_11.webp",
+   "event": "2026-10",
+   "origin": "reference",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 915,
+     "y": 1371,
+     "size": "giant",
+     "people": 4
+    }
+   ],
+   "ignore": [],
+   "note": ""
+  },
+  {
+   "id": "oct_12",
+   "image": "images/oct_12.webp",
+   "event": "2026-10",
+   "origin": "reference",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 398,
+     "y": 976,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 447,
+     "y": 992,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [],
+   "note": "兩顆重疊；旁有巨大普通藍菇(6人)、普通紅菇"
+  },
+  {
+   "id": "oct_13",
+   "image": "images/oct_13.webp",
+   "event": "2026-10",
+   "origin": "reference",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 159,
+     "y": 230,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 277,
+     "y": 909,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 232,
+     "y": 1689,
+     "size": "normal",
+     "people": 4
+    }
+   ],
+   "ignore": [],
+   "note": "另有普通黃、紫、藍菇"
+  },
+  {
+   "id": "oct_14_ordinary",
+   "image": "images/oct_14_ordinary.webp",
+   "event": "2026-10",
+   "origin": "reference",
+   "view": "map",
+   "mushrooms": [],
+   "ignore": [],
+   "note": "全是普通菇，沒有活動菇"
+  },
+  {
+   "id": "nov_01",
+   "image": "images/nov_01.png",
+   "event": "2026-11",
+   "origin": "calibration",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 94,
+     "y": 592,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 546,
+     "y": 875,
+     "size": "giant",
+     "people": 0
+    },
+    {
+     "x": 789,
+     "y": 1061,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 983,
+     "y": 1232,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 379,
+     "y": 1378,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [
+    {
+     "x": 784,
+     "y": 1130,
+     "why": "與上方那顆重疊，徽章被擋住"
+    }
+   ],
+   "note": "另有一顆普通灰菇"
+  },
+  {
+   "id": "nov_02",
+   "image": "images/nov_02.png",
+   "event": "2026-11",
+   "origin": "calibration",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 107,
+     "y": 1373,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [],
+   "note": ""
+  },
+  {
+   "id": "nov_03",
+   "image": "images/nov_03.png",
+   "event": "2026-11",
+   "origin": "calibration",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 474,
+     "y": 340,
+     "size": "normal",
+     "people": 2
+    },
+    {
+     "x": 356,
+     "y": 869,
+     "size": "normal",
+     "people": 4
+    },
+    {
+     "x": 419,
+     "y": 1164,
+     "size": "normal",
+     "people": 1
+    },
+    {
+     "x": 902,
+     "y": 1073,
+     "size": "normal",
+     "people": 2
+    }
+   ],
+   "ignore": [
+    {
+     "x": 37,
+     "y": 251,
+     "why": "左緣裁切"
+    }
+   ],
+   "note": "另有一顆普通灰菇"
+  },
+  {
+   "id": "dec_01",
+   "image": "images/dec_01.png",
+   "event": "2026-12",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 278,
+     "y": 186,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 834,
+     "y": 648,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 768,
+     "y": 946,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 468,
+     "y": 1458,
+     "size": "giant",
+     "people": 0
+    }
+   ],
+   "ignore": [],
+   "note": "沒參與校準，但巨大那顆與 dec_04 是同一顆。另有普通黃菇、灰菇"
+  },
+  {
+   "id": "dec_02",
+   "image": "images/dec_02.png",
+   "event": "2026-12",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 978,
+     "y": 1158,
+     "size": "giant",
+     "people": 8
+    },
+    {
+     "x": 822,
+     "y": 1596,
+     "size": "normal",
+     "people": 5
+    }
+   ],
+   "ignore": [],
+   "note": "沒參與校準。另有火焰造型菇(5人)、普通藍菇(2人)"
+  },
+  {
+   "id": "dec_03",
+   "image": "images/dec_03.png",
+   "event": "2026-12",
+   "origin": "calibration",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 480,
+     "y": 810,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 546,
+     "y": 864,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [],
+   "note": "兩顆重疊。另有普通粉菇"
+  },
+  {
+   "id": "dec_04",
+   "image": "images/dec_04.png",
+   "event": "2026-12",
+   "origin": "calibration",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 306,
+     "y": 960,
+     "size": "giant",
+     "people": 0
+    },
+    {
+     "x": 606,
+     "y": 456,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [
+    {
+     "x": 1056,
+     "y": 780,
+     "why": "右緣裁切"
+    }
+   ],
+   "note": "另有普通黃菇、灰菇"
+  },
+  {
+   "id": "dec_05",
+   "image": "images/dec_05.png",
+   "event": "2026-12",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 360,
+     "y": 306,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 294,
+     "y": 598,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 762,
+     "y": 924,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [
+    {
+     "x": 36,
+     "y": 1104,
+     "why": "巨大菇，左緣裁切"
+    }
+   ],
+   "note": "沒參與校準，但和 dec_01、dec_04 同一地區，有重複的菇。(762,924) 壓在道路上。另有普通黃菇、灰菇、冰晶造型菇"
+  }
+ ]
+}

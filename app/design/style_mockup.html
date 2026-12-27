@@ -1,0 +1,349 @@
+<title>咕咕狗撿菇 風格稿</title>
+<style>
+/* 版面：外層頁面隨檢視者深淺色；兩個 App 視窗是固定外觀的「截圖」，各自帶品牌配色 */
+:root{
+  --page-bg:#eceae2; --page-card:#f6f4ee; --page-fg:#2b2721; --page-muted:#716858; --page-line:#dbd6ca;
+  --ff-sans:-apple-system,"PingFang TC","PingFang SC",system-ui,sans-serif;
+  --ff-serif:ui-serif,"Songti TC","Songti SC",Georgia,serif;
+  --ff-round:ui-rounded,"PingFang TC","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+  --ff-mono:ui-monospace,"SF Mono","SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page-bg:#15140f; --page-card:#201e17; --page-fg:#e9e4d7; --page-muted:#a79d87; --page-line:#33301f; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --page-bg:#15140f; --page-card:#201e17; --page-fg:#e9e4d7; --page-muted:#a79d87; --page-line:#33301f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page-bg);color:var(--page-fg);font-family:var(--ff-sans);-webkit-font-smoothing:antialiased}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.wrap{max-width:1040px;margin:0 auto;padding-block:30px;padding-inline:16px;display:flex;flex-direction:column;gap:26px}
+.page-head h1{font-family:var(--ff-serif);font-size:25px;font-weight:600;margin:0 0 6px;letter-spacing:.5px;text-wrap:balance}
+.page-head p{margin:0;color:var(--page-muted);font-size:14px;line-height:1.6;max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:12.5px;color:var(--page-muted)}
+.legend b{font-weight:500;color:var(--page-fg)}
+.style-label{display:flex;align-items:center;gap:10px;margin:0 0 11px}
+.chipk{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:#fff;flex:none}
+.style-label .nm{font-size:15px;font-weight:600;color:var(--page-fg)}
+.style-label .ds{font-size:12.5px;color:var(--page-muted)}
+.section + .section{margin-top:4px}
+
+/* ── App 視窗（固定外觀）────────────────────────────── */
+.win{border-radius:16px;overflow:hidden;background:var(--canvas);border:1px solid var(--border);box-shadow:0 12px 34px rgba(30,24,14,.16);--bw:1px;--rbtn:6px}
+.titlebar{display:flex;align-items:center;gap:10px;padding:9px 13px;background:var(--panel);border-bottom:1px solid var(--border)}
+.lights{display:flex;gap:6px}
+.lights i{width:11px;height:11px;border-radius:50%;display:block}
+.tb-name{flex:1;text-align:center;font-family:var(--ff-head);font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:7px}
+.tb-style{font-family:var(--ff-mono);font-size:11px;color:var(--inkSoft)}
+.toolbar{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--canvas);border-bottom:1px solid var(--border)}
+.tabs{display:inline-flex;gap:4px;background:var(--panelAlt);padding:3px;border-radius:999px}
+.tab{padding:5px 15px;border-radius:999px;font-size:13px;color:var(--inkSoft);font-family:var(--ff-head)}
+.tab.on{background:var(--accent);color:#fff;font-weight:500}
+.toolbar .sp{flex:1}
+.tb-tag{font-size:11.5px;color:var(--inkSoft);font-family:var(--ff-mono)}
+.body{display:grid;grid-template-columns:286px 1fr;gap:14px;padding:14px}
+@media (max-width:760px){.body{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--panel);border:var(--bw) solid var(--border);border-radius:var(--radius);padding:12px 13px}
+.card h3{margin:0 0 9px;font-family:var(--ff-head);font-size:13.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+.search{display:flex;align-items:center;gap:7px;background:var(--canvas);border:1px solid var(--border);border-radius:var(--rbtn);padding:6px 9px;font-size:12.5px;color:var(--inkSoft);margin-bottom:9px}
+.region{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;color:var(--ink)}
+.radio{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--inkSoft);flex:none}
+.radio.on{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--panel)}
+.region .ct{font-family:var(--ff-mono);font-size:11px;color:var(--inkSoft)}
+.region .sp{flex:1}
+.seal{font-size:11px;color:var(--success);display:flex;align-items:center;gap:3px}
+.check{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px;color:var(--ink)}
+.box{width:15px;height:15px;border-radius:3px;border:1.5px solid var(--inkSoft);flex:none;display:flex;align-items:center;justify-content:center}
+.box.on{background:var(--accent);border-color:var(--accent);color:#fff;font-size:11px;font-weight:700}
+.slot{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.sl{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--inkSoft)}
+.dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--inkSoft);flex:none}
+.sl.on{color:var(--ink)}
+.sl.on .dot{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--panel)}
+.btn-primary{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;border:none;border-radius:var(--rbtn);padding:9px 15px;font-size:13px;font-weight:500;font-family:var(--ff-head);width:100%;justify-content:center;cursor:default}
+.btn-sec{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);color:var(--accent);border-radius:var(--rbtn);padding:6px 12px;font-size:12px;font-family:var(--ff-head);cursor:default}
+.prog{height:7px;border-radius:999px;background:var(--panelAlt);overflow:hidden;margin:10px 0 6px}
+.prog i{display:block;height:100%;width:9%;background:var(--accent)}
+.meta{font-family:var(--ff-mono);font-size:11px;color:var(--inkSoft);line-height:1.6}
+.res-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px}
+.res-head h2{font-family:var(--ff-head);font-size:16px;font-weight:600;color:var(--ink);margin:0}
+.res-head .cnt{font-family:var(--ff-mono);font-size:11.5px;color:var(--inkSoft)}
+.result{display:flex;gap:11px;background:var(--panel);border:var(--bw) solid var(--border);border-radius:var(--radius);padding:11px}
+.thumb-frame{width:52px;height:88px;border:var(--bw) solid var(--border);border-radius:calc(var(--radius) - 2px);overflow:hidden;flex:none}
+.thumb-frame svg{display:block;width:100%;height:100%}
+.r-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+.coord{font-family:var(--ff-data);font-size:15px;font-weight:600;color:var(--ink);letter-spacing:.3px}
+.badge{align-self:flex-start;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;font-family:var(--ff-head)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px}
+.chip .cd{width:8px;height:8px;border-radius:50%;flex:none}
+.chip.good{color:var(--success)} .chip.good .cd{background:var(--success)}
+.chip.busy{color:var(--warning)} .chip.busy .cd{background:var(--warning)}
+.log{margin-top:2px;background:var(--panelAlt);border-radius:var(--radius);padding:10px 12px;font-family:var(--ff-mono);font-size:11px;color:var(--inkSoft);line-height:1.85;white-space:pre-wrap;word-break:break-word}
+
+/* ── A 田野圖鑑 ── */
+.win-a{--canvas:#EFE6D0;--panel:#F6EFDD;--panelAlt:#E7DBBE;--ink:#241E14;--inkSoft:#6B5E46;--border:#CBB98C;--accent:#DC5A1E;--success:#5E6E39;--warning:#C6841F;--radius:9px;--ff-head:var(--ff-serif);--ff-data:var(--ff-mono)}
+.win-a .badge.giant{background:#F2D9C0;color:#9d3d12}
+.win-a .badge.normal{background:#e3e7d1;color:#49571f}
+
+/* ── C 塗鴉本 ── */
+.win-c{--canvas:#F1EBDA;--panel:#FBF8EF;--panelAlt:#EDE5D0;--ink:#2B2A8C;--inkSoft:#6E6DA8;--border:#2B2A8C;--accent:#F05A38;--success:#3E8E5A;--warning:#F0932B;--radius:14px;--rbtn:11px;--bw:1.5px;--ff-head:var(--ff-round);--ff-data:var(--ff-mono)}
+.win-c .card{border-style:dashed}
+.win-c .card h3{border-bottom:none;padding-bottom:0}
+.win-c .thumb-frame{border-style:dashed}
+.win-c .btn-primary{border:1.5px solid var(--ink)}
+.win-c .btn-sec{border:1.5px solid var(--ink);color:var(--ink)}
+.win-c .badge{border-radius:7px;color:#fff;font-weight:700}
+.win-c .badge.giant{background:var(--accent);transform:rotate(-2.5deg)}
+.win-c .badge.normal{background:var(--success);transform:rotate(1.5deg)}
+.win-c .chip{padding:2px 9px;border-radius:999px}
+.win-c .chip.good{background:#dff0e5} .win-c .chip.busy{background:#fce3ce}
+.win-c .hbul{width:7px;height:7px;border-radius:2px;background:var(--accent);flex:none}
+.mascot-banner{display:flex;align-items:center;gap:13px;margin:14px 14px 0;padding:11px 14px;background:var(--panel);border:1.5px dashed var(--border);border-radius:14px}
+.mascot-banner .mb-t{font-family:var(--ff-round);font-weight:700;font-size:15px;color:var(--ink)}
+.mascot-banner .mb-s{font-family:var(--ff-round);font-size:12px;color:var(--inkSoft);margin-top:2px}
+.mascot{width:72px;height:60px;flex:none}
+</style>
+
+<h2 class="sr-only">咕咕狗撿菇 App 的兩個 UI 風格設計稿：A 田野圖鑑與 C 塗鴉本，各含完整介面模擬。</h2>
+
+<div class="wrap">
+
+  <div class="page-head">
+    <h1>咕咕狗撿菇 · 風格稿</h1>
+    <p>把陽春的介面做到位會是什麼樣子。兩個方向都保留，供你比較後選一個正式套進 App。畫面為設計稿，資料為示意。</p>
+    <div class="legend">
+      <span><b>共用版面</b>：頂端模式切換、左側選範圍／篩選／巡座標／剪枝、右側結果清單＋log</span>
+      <span><b>字體</b>：macOS 系統字（與 App 一致）</span>
+    </div>
+  </div>
+
+  <!-- ========== A 田野圖鑑 ========== -->
+  <div class="section">
+    <div class="style-label">
+      <span class="chipk" style="background:#DC5A1E">A</span>
+      <span class="nm">田野圖鑑</span>
+      <span class="ds">奶油紙 ＋ 燒橘 ＋ 襯線，像一本採菇田野筆記</span>
+    </div>
+
+    <div class="win win-a">
+      <div class="titlebar">
+        <span class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
+        <span class="tb-name">咕咕狗撿菇</span>
+        <span class="tb-style">FIELD GUIDE</span>
+      </div>
+      <div class="toolbar">
+        <span class="tabs"><span class="tab">框選找菇</span><span class="tab on">大範圍搜尋</span></span>
+        <span class="sp"></span>
+        <span class="tb-tag">日本 · 14:08</span>
+      </div>
+      <div class="body">
+        <div class="col">
+          <div class="card">
+            <h3>選範圍</h3>
+            <div class="search"><span>⌕</span><span>搜尋城市或地區…</span></div>
+            <div class="region"><span class="radio on"></span>札幌市<span class="sp"></span><span class="ct">128 點</span><span class="seal">✓ 已精簡</span></div>
+            <div class="region"><span class="radio"></span>小樽市<span class="sp"></span><span class="ct">64 點</span></div>
+            <div class="region"><span class="radio"></span>函館市<span class="sp"></span><span class="ct">90 點</span></div>
+          </div>
+          <div class="card">
+            <h3>尺寸 · 空位</h3>
+            <div class="check"><span class="box on">✓</span>巨大</div>
+            <div class="check"><span class="box on">✓</span>一般</div>
+            <div class="slot">
+              <div class="sl on"><span class="dot"></span>沒人打（N=0）</div>
+              <div class="sl"><span class="dot"></span>≥2 空位（N≤3）</div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>巡座標掃描</h3>
+            <button class="btn-primary">⌖ 開始巡座標掃描</button>
+            <div class="prog"><i></i></div>
+            <div class="meta">進度 12 / 128 · 目前 43.062, 141.354 · 刪 5</div>
+          </div>
+          <div class="card">
+            <h3>座標剪枝</h3>
+            <div class="meta" style="margin-bottom:9px">剪枝清單：2 市 · 剔除無菇／爆滿點</div>
+            <button class="btn-sec">開始剪枝</button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="res-head"><h2>掃描結果</h2><span class="cnt">掃描 240 · 符合 3</span></div>
+          <div class="result">
+            <div class="thumb-frame">
+              <svg viewBox="0 0 52 88" aria-hidden="true"><rect width="52" height="88" fill="#E7DBBE"/><path d="M0 58 L52 33" fill="none" stroke="#6B5E46" stroke-opacity=".28" stroke-width="2"/><path d="M17 0 L33 88" fill="none" stroke="#6B5E46" stroke-opacity=".28" stroke-width="2"/><circle cx="26" cy="43" r="6.5" fill="#DC5A1E"/><circle cx="26" cy="43" r="6.5" fill="none" stroke="#F6EFDD" stroke-width="2"/></svg>
+            </div>
+            <div class="r-main"><span class="coord">25.033, 121.565</span><span class="badge giant">巨大</span><span class="chip good"><span class="cd"></span>沒人打（5 空位）</span></div>
+          </div>
+          <div class="result">
+            <div class="thumb-frame">
+              <svg viewBox="0 0 52 88" aria-hidden="true"><rect width="52" height="88" fill="#E7DBBE"/><path d="M4 20 L52 44" fill="none" stroke="#6B5E46" stroke-opacity=".28" stroke-width="2"/><path d="M30 0 L22 88" fill="none" stroke="#6B5E46" stroke-opacity=".28" stroke-width="2"/><circle cx="30" cy="50" r="6.5" fill="#DC5A1E"/><circle cx="30" cy="50" r="6.5" fill="none" stroke="#F6EFDD" stroke-width="2"/></svg>
+            </div>
+            <div class="r-main"><span class="coord">43.062, 141.354</span><span class="badge normal">一般</span><span class="chip busy"><span class="cd"></span>有人打 · 還有 3 空位</span></div>
+          </div>
+          <div class="result">
+            <div class="thumb-frame">
+              <svg viewBox="0 0 52 88" aria-hidden="true"><rect width="52" height="88" fill="#E7DBBE"/><path d="M0 40 L52 52" fill="none" stroke="#6B5E46" stroke-opacity=".28" stroke-width="2"/><path d="M14 0 L40 88" fill="none" stroke="#6B5E46" stroke-opacity=".28" stroke-width="2"/><circle cx="27" cy="40" r="6.5" fill="#DC5A1E"/><circle cx="27" cy="40" r="6.5" fill="none" stroke="#F6EFDD" stroke-width="2"/></svg>
+            </div>
+            <div class="r-main"><span class="coord">34.686, 135.520</span><span class="badge normal">一般</span><span class="chip good"><span class="cd"></span>沒人打（5 空位）</span></div>
+          </div>
+          <div class="log">[12:04:11] 開始巡座標掃描：札幌市（128 點）
+[12:04:33] ✓ 存 43.062_141.354.png　符合（一般 x1）
+[12:04:55] [12/128] 43.070, 141.362</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== C 塗鴉本 ========== -->
+  <div class="section">
+    <div class="style-label">
+      <span class="chipk" style="background:#F05A38">C</span>
+      <span class="nm">塗鴉本</span>
+      <span class="ds">筆記本紙 ＋ 靛藍手繪 ＋ 珊瑚，吃「咕咕狗」名字哏的採菇手帳</span>
+    </div>
+
+    <div class="win win-c">
+      <div class="titlebar">
+        <span class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
+        <span class="tb-name">咕咕狗撿菇</span>
+        <span class="tb-style">sketchbook</span>
+      </div>
+      <div class="toolbar">
+        <span class="tabs"><span class="tab">框選找菇</span><span class="tab on">大範圍搜尋</span></span>
+        <span class="sp"></span>
+        <span class="tb-tag">日本 · 14:08</span>
+      </div>
+
+      <div class="mascot-banner">
+        <svg class="mascot" viewBox="0 0 86 64" aria-hidden="true">
+          <ellipse cx="18" cy="22" rx="6.5" ry="12" fill="#2B2A8C"/>
+          <ellipse cx="50" cy="22" rx="6.5" ry="12" fill="#2B2A8C"/>
+          <circle cx="34" cy="32" r="18" fill="#FBF8EF" stroke="#2B2A8C" stroke-width="2.6"/>
+          <circle cx="27.5" cy="30" r="2.4" fill="#2B2A8C"/>
+          <circle cx="40.5" cy="30" r="2.4" fill="#2B2A8C"/>
+          <ellipse cx="34" cy="39" rx="7.5" ry="5.5" fill="#EDE5D0"/>
+          <circle cx="34" cy="37" r="2.1" fill="#2B2A8C"/>
+          <path d="M34 39 Q31 43 27.5 41 M34 39 Q37 43 40.5 41" fill="none" stroke="#2B2A8C" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M58 48 Q69 34 80 48 Z" fill="#F05A38"/>
+          <circle cx="66" cy="43" r="1.8" fill="#FBF8EF"/><circle cx="73" cy="44" r="1.6" fill="#FBF8EF"/>
+          <rect x="65" y="48" width="8" height="11" rx="2.5" fill="#FBF8EF" stroke="#2B2A8C" stroke-width="1.6"/>
+        </svg>
+        <div><div class="mb-t">咕咕狗撿菇</div><div class="mb-s">今天也在地圖上翻菇菇，找到了 3 顆可以打的！</div></div>
+      </div>
+
+      <div class="body">
+        <div class="col">
+          <div class="card">
+            <h3><span class="hbul"></span>選範圍</h3>
+            <div class="search"><span>⌕</span><span>搜尋城市或地區…</span></div>
+            <div class="region"><span class="radio on"></span>札幌市<span class="sp"></span><span class="ct">128 點</span><span class="seal">✓ 已精簡</span></div>
+            <div class="region"><span class="radio"></span>小樽市<span class="sp"></span><span class="ct">64 點</span></div>
+            <div class="region"><span class="radio"></span>函館市<span class="sp"></span><span class="ct">90 點</span></div>
+          </div>
+          <div class="card">
+            <h3><span class="hbul"></span>尺寸 · 空位</h3>
+            <div class="check"><span class="box on">✓</span>巨大</div>
+            <div class="check"><span class="box on">✓</span>一般</div>
+            <div class="slot">
+              <div class="sl on"><span class="dot"></span>沒人打（N=0）</div>
+              <div class="sl"><span class="dot"></span>≥2 空位（N≤3）</div>
+            </div>
+          </div>
+          <div class="card">
+            <h3><span class="hbul"></span>巡座標掃描</h3>
+            <button class="btn-primary">⌖ 開始巡座標掃描</button>
+            <div class="prog"><i></i></div>
+            <div class="meta">進度 12 / 128 · 目前 43.062, 141.354 · 刪 5</div>
+          </div>
+          <div class="card">
+            <h3><span class="hbul"></span>座標剪枝</h3>
+            <div class="meta" style="margin-bottom:9px">剪枝清單：2 市 · 剔除無菇／爆滿點</div>
+            <button class="btn-sec">開始剪枝</button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="res-head"><h2>掃描結果</h2><span class="cnt">掃描 240 · 符合 3</span></div>
+          <div class="result">
+            <div class="thumb-frame">
+              <svg viewBox="0 0 52 88" aria-hidden="true"><rect width="52" height="88" fill="#EDE5D0"/><path d="M0 58 L52 33" fill="none" stroke="#6E6DA8" stroke-opacity=".4" stroke-width="2"/><path d="M17 0 L33 88" fill="none" stroke="#6E6DA8" stroke-opacity=".4" stroke-width="2"/><circle cx="26" cy="43" r="6.5" fill="#F05A38"/><circle cx="26" cy="43" r="6.5" fill="none" stroke="#FBF8EF" stroke-width="2"/></svg>
+            </div>
+            <div class="r-main"><span class="coord">25.033, 121.565</span><span class="badge giant">巨大</span><span class="chip good"><span class="cd"></span>沒人打（5 空位）</span></div>
+          </div>
+          <div class="result">
+            <div class="thumb-frame">
+              <svg viewBox="0 0 52 88" aria-hidden="true"><rect width="52" height="88" fill="#EDE5D0"/><path d="M4 20 L52 44" fill="none" stroke="#6E6DA8" stroke-opacity=".4" stroke-width="2"/><path d="M30 0 L22 88" fill="none" stroke="#6E6DA8" stroke-opacity=".4" stroke-width="2"/><circle cx="30" cy="50" r="6.5" fill="#F05A38"/><circle cx="30" cy="50" r="6.5" fill="none" stroke="#FBF8EF" stroke-width="2"/></svg>
+            </div>
+            <div class="r-main"><span class="coord">43.062, 141.354</span><span class="badge normal">一般</span><span class="chip busy"><span class="cd"></span>有人打 · 還有 3 空位</span></div>
+          </div>
+          <div class="result">
+            <div class="thumb-frame">
+              <svg viewBox="0 0 52 88" aria-hidden="true"><rect width="52" height="88" fill="#EDE5D0"/><path d="M0 40 L52 52" fill="none" stroke="#6E6DA8" stroke-opacity=".4" stroke-width="2"/><path d="M14 0 L40 88" fill="none" stroke="#6E6DA8" stroke-opacity=".4" stroke-width="2"/><circle cx="27" cy="40" r="6.5" fill="#F05A38"/><circle cx="27" cy="40" r="6.5" fill="none" stroke="#FBF8EF" stroke-width="2"/></svg>
+            </div>
+            <div class="r-main"><span class="coord">34.686, 135.520</span><span class="badge normal">一般</span><span class="chip good"><span class="cd"></span>沒人打（5 空位）</span></div>
+          </div>
+          <div class="log">[12:04:11] 開始巡座標掃描：札幌市（128 點）
+[12:04:33] ✓ 存 43.062_141.354.png　符合（一般 x1）
+[12:04:55] [12/128] 43.070, 141.362</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function(){
+  if(!window.rough){return;}
+  var NS="http://www.w3.org/2000/svg";
+  var specs=[
+    [".win-c .card",14,1.5],
+    [".win-c .result",14,1.5],
+    [".win-c .mascot-banner",14,1.6],
+    [".win-c .search",11,1.2],
+    [".win-c .thumb-frame",12,1.2],
+    [".win-c .btn-primary",11,1.5],
+    [".win-c .btn-sec",11,1.4]
+  ];
+  function rr(x,y,w,h,r){
+    r=Math.min(r,w/2,h/2);
+    return "M"+(x+r)+" "+y+" L"+(x+w-r)+" "+y+" Q"+(x+w)+" "+y+" "+(x+w)+" "+(y+r)+
+           " L"+(x+w)+" "+(y+h-r)+" Q"+(x+w)+" "+(y+h)+" "+(x+w-r)+" "+(y+h)+
+           " L"+(x+r)+" "+(y+h)+" Q"+x+" "+(y+h)+" "+x+" "+(y+h-r)+
+           " L"+x+" "+(y+r)+" Q"+x+" "+y+" "+(x+r)+" "+y+" Z";
+  }
+  function draw(){
+    var old=document.querySelectorAll(".rough-ov");
+    for(var i=0;i<old.length;i++){old[i].remove();}
+    specs.forEach(function(s){
+      var els=document.querySelectorAll(s[0]);
+      for(var j=0;j<els.length;j++){
+        var el=els[j], w=el.offsetWidth, h=el.offsetHeight;
+        if(!w||!h){continue;}
+        var m=3;
+        var svg=document.createElementNS(NS,"svg");
+        svg.setAttribute("class","rough-ov");
+        svg.setAttribute("aria-hidden","true");
+        svg.setAttribute("width",w); svg.setAttribute("height",h);
+        svg.style.cssText="position:absolute;left:0;top:0;width:"+w+"px;height:"+h+"px;overflow:visible;pointer-events:none";
+        var rc=rough.svg(svg);
+        var node=rc.path(rr(m,m,w-2*m,h-2*m,s[1]),
+          {stroke:"#2B2A8C",strokeWidth:s[2],roughness:0.85,bowing:0.8});
+        svg.appendChild(node);
+        if(getComputedStyle(el).position==="static"){el.style.position="relative";}
+        el.style.borderColor="transparent";
+        el.appendChild(svg);
+      }
+    });
+  }
+  function schedule(){requestAnimationFrame(draw);}
+  if(document.readyState==="complete"){schedule();}
+  else{window.addEventListener("load",schedule);}
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(schedule);}
+  var t; window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(schedule,160);});
+})();
+</script>

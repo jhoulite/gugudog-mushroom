@@ -1,0 +1,10 @@
+code	name	roman	points	lat_min	lat_max	lon_min	lon_max	file	region	population_2024
+60410	Brighton	brighton	295	-42.789	-42.661	147.100	147.388	60410_Brighton.txt	Greater Hobart	20284
+61410	Clarence	clarence	647	-43.061	-42.677	147.284	147.612	61410_Clarence.txt	Greater Hobart	63973
+62610	Glenorchy	glenorchy	207	-42.909	-42.757	147.140	147.316	62610_Glenorchy.txt	Greater Hobart	50743
+62810	Hobart	hobart	131	-42.941	-42.853	147.204	147.356	62810_Hobart.txt	Greater Hobart	55977
+63610	Kingborough	kingborough	1242	-43.525	-42.901	147.100	147.428	63610_Kingborough.txt	Greater Hobart	41574
+64010	Launceston	launceston	2372	-41.549	-41.093	146.980	147.644	64010_Launceston.txt	Launceston	71616
+64210	Meander Valley	meander_valley	5620	-41.973	-41.325	145.956	147.132	64210_Meander_Valley.txt	Launceston	21579
+64810	Sorell	sorell	995	-42.901	-42.677	147.460	147.916	64810_Sorell.txt	Greater Hobart	17919
+65810	West Tamar	west_tamar	1156	-41.461	-41.069	146.660	147.116	65810_West_Tamar.txt	Launceston	26131

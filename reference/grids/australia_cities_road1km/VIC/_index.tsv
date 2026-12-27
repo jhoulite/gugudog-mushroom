@@ -1,0 +1,9 @@
+code	name	roman	points_before	points_after	file	region
+20570	Ballarat	ballarat	1176	1156	20570_Ballarat.txt	Ballarat
+22620	Greater Bendigo	greater_bendigo	4694	4546	22620_Greater_Bendigo.txt	Bendigo
+22750	Greater Geelong	greater_geelong	2014	1958	22750_Greater_Geelong.txt	Geelong
+22830	Greater Shepparton	greater_shepparton	3780	3728	22830_Greater_Shepparton.txt	Shepparton - Mooroopna
+24780	Mildura	mildura	33941	21657	24780_Mildura.txt	Mildura - Buronga
+26080	Queenscliffe	queenscliffe	15	15	26080_Queenscliffe.txt	Geelong
+26490	Surf Coast	surf_coast	2495	2309	26490_Surf_Coast.txt	Geelong
+27170	Wodonga	wodonga	679	648	27170_Wodonga.txt	Albury - Wodonga

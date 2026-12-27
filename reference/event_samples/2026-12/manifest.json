@@ -1,0 +1,19 @@
+{
+  "month": "2026-12",
+  "note": "活動菇外觀樣本；重新校準 detect.py 色域/尺寸用。",
+  "samples": [
+    {
+      "file": "giant_free.png",
+      "people": "0 人（沒人打）",
+      "size": "巨大",
+      "slot": "giant_free"
+    },
+    {
+      "file": "normal_free.png",
+      "people": "0 人（沒人打）",
+      "size": "一般",
+      "slot": "normal_free"
+    }
+  ],
+  "updated": "2026-12-26T04:45:50Z"
+}

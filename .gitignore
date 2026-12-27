@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+
+# Python 環境與快取（重建方式見 README）
+venv/
+.venv/
+.geovenv/
+__pycache__/
+
+# Swift 建置產物
+app/.build/
+app/GuguDogMushroom.app/
+
+# 編譯出來的小工具（用同名 .swift 重編，見 engine/README.md）
+/engine/ocr
+/engine/winid
+/engine/winbounds
+
+# 偵測設定的自動備份、候選設定、校準時的除錯圖
+engine/mushroom_profile.json.bak*
+engine/mushroom_profile.candidate.json
+reference/event_samples/**/*_dbg.png
+
+# 產生座標表時下載的地圖原始檔（400 MB 以上，超過 GitHub 單檔上限）
+reference/grids/scripts/_geo_cache/
+
+# 個人設定
+.claude/
+.env*
+*.log
+
+# 只留在本機：已被 App 取代的舊指令、用不到的遊戲官方圖與第三方 App 截圖
+/commands/
+reference/images/*
+!reference/images/map_giant_event_mushroom.webp
+!reference/images/map_normal_event_mushroom.webp
+!reference/images/map_one_available.webp

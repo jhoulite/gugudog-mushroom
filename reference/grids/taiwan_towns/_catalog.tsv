@@ -1,0 +1,365 @@
+region_dir	region_name	tz	file	town	points
+Taipei	臺北市 Taipei	Asia/Taipei	Taipei/63000040_中山區.txt	中山區	21
+Taipei	臺北市 Taipei	Asia/Taipei	Taipei/63000050_中正區.txt	中正區	11
+Taipei	臺北市 Taipei	Asia/Taipei	Taipei/63000060_大同區.txt	大同區	8
+Taipei	臺北市 Taipei	Asia/Taipei	Taipei/63000070_萬華區.txt	萬華區	10
+Taipei	臺北市 Taipei	Asia/Taipei	Taipei/63000080_文山區.txt	文山區	44
+Taipei	臺北市 Taipei	Asia/Taipei	Taipei/63000090_南港區.txt	南港區	31
+Taipei	臺北市 Taipei	Asia/Taipei	Taipei/63000100_內湖區.txt	內湖區	43
+Taipei	臺北市 Taipei	Asia/Taipei	Taipei/63000110_士林區.txt	士林區	86
+Taipei	臺北市 Taipei	Asia/Taipei	Taipei/63000120_北投區.txt	北投區	83
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000010_板橋區.txt	板橋區	28
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000020_三重區.txt	三重區	26
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000030_中和區.txt	中和區	28
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000040_永和區.txt	永和區	9
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000050_新莊區.txt	新莊區	29
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000060_新店區.txt	新店區	168
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000070_樹林區.txt	樹林區	44
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000080_鶯歌區.txt	鶯歌區	32
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000090_三峽區.txt	三峽區	260
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000100_淡水區.txt	淡水區	104
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000110_汐止區.txt	汐止區	100
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000120_瑞芳區.txt	瑞芳區	99
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000130_土城區.txt	土城區	43
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000140_蘆洲區.txt	蘆洲區	11
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000150_五股區.txt	五股區	47
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000160_泰山區.txt	泰山區	24
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000170_林口區.txt	林口區	78
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000180_深坑區.txt	深坑區	29
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000190_石碇區.txt	石碇區	189
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000200_坪林區.txt	坪林區	234
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000210_三芝區.txt	三芝區	92
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000220_石門區.txt	石門區	76
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000230_八里區.txt	八里區	56
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000240_平溪區.txt	平溪區	99
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000250_雙溪區.txt	雙溪區	201
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000260_貢寮區.txt	貢寮區	139
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000270_金山區.txt	金山區	65
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000280_萬里區.txt	萬里區	92
+NewTaipei	新北市 New Taipei	Asia/Taipei	NewTaipei/65000290_烏來區.txt	烏來區	431
+Keelung	基隆市 Keelung	Asia/Taipei	Keelung/10017010_中正區.txt	中正區	21
+Keelung	基隆市 Keelung	Asia/Taipei	Keelung/10017020_七堵區.txt	七堵區	81
+Keelung	基隆市 Keelung	Asia/Taipei	Keelung/10017030_暖暖區.txt	暖暖區	32
+Keelung	基隆市 Keelung	Asia/Taipei	Keelung/10017040_仁愛區.txt	仁愛區	6
+Keelung	基隆市 Keelung	Asia/Taipei	Keelung/10017050_中山區.txt	中山區	14
+Keelung	基隆市 Keelung	Asia/Taipei	Keelung/10017060_安樂區.txt	安樂區	27
+Keelung	基隆市 Keelung	Asia/Taipei	Keelung/10017070_信義區.txt	信義區	16
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000010_桃園區.txt	桃園區	49
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000020_中壢區.txt	中壢區	103
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000030_大溪區.txt	大溪區	148
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000040_楊梅區.txt	楊梅區	128
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000050_蘆竹區.txt	蘆竹區	104
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000060_大園區.txt	大園區	128
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000070_龜山區.txt	龜山區	99
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000080_八德區.txt	八德區	46
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000090_龍潭區.txt	龍潭區	107
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000100_平鎮區.txt	平鎮區	62
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000110_新屋區.txt	新屋區	124
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000120_觀音區.txt	觀音區	137
+Taoyuan	桃園市 Taoyuan	Asia/Taipei	Taoyuan/68000130_復興區.txt	復興區	456
+HsinchuCity	新竹市 Hsinchu City	Asia/Taipei	HsinchuCity/10018010_東區.txt	東區	48
+HsinchuCity	新竹市 Hsinchu City	Asia/Taipei	HsinchuCity/10018020_北區.txt	北區	35
+HsinchuCity	新竹市 Hsinchu City	Asia/Taipei	HsinchuCity/10018030_香山區.txt	香山區	85
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004010_竹北市.txt	竹北市	70
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004020_竹東鎮.txt	竹東鎮	73
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004030_新埔鎮.txt	新埔鎮	102
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004040_關西鎮.txt	關西鎮	172
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004050_湖口鄉.txt	湖口鄉	81
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004060_新豐鄉.txt	新豐鄉	68
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004070_芎林鄉.txt	芎林鄉	55
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004080_橫山鄉.txt	橫山鄉	92
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004090_北埔鄉.txt	北埔鄉	73
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004100_寶山鄉.txt	寶山鄉	93
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004110_峨眉鄉.txt	峨眉鄉	66
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004120_尖石鄉.txt	尖石鄉	613
+HsinchuCounty	新竹縣 Hsinchu County	Asia/Taipei	HsinchuCounty/10004130_五峰鄉.txt	五峰鄉	284
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005010_苗栗市.txt	苗栗市	52
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005020_苑裡鎮.txt	苑裡鎮	94
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005030_通霄鎮.txt	通霄鎮	158
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005040_竹南鎮.txt	竹南鎮	62
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005050_頭份市.txt	頭份市	74
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005060_後龍鎮.txt	後龍鎮	120
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005070_卓蘭鎮.txt	卓蘭鎮	107
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005080_大湖鄉.txt	大湖鄉	127
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005090_公館鄉.txt	公館鄉	98
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005100_銅鑼鄉.txt	銅鑼鄉	109
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005110_南庄鄉.txt	南庄鄉	213
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005120_頭屋鄉.txt	頭屋鄉	73
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005130_三義鄉.txt	三義鄉	96
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005140_西湖鄉.txt	西湖鄉	57
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005150_造橋鄉.txt	造橋鄉	62
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005160_三灣鄉.txt	三灣鄉	78
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005170_獅潭鄉.txt	獅潭鄉	113
+Miaoli	苗栗縣 Miaoli	Asia/Taipei	Miaoli/10005180_泰安鄉.txt	泰安鄉	665
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000010_中區.txt	中區	1
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000020_東區.txt	東區	8
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000030_南區.txt	南區	12
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000040_西區.txt	西區	8
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000050_北區.txt	北區	12
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000060_西屯區.txt	西屯區	53
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000070_南屯區.txt	南屯區	43
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000080_北屯區.txt	北屯區	91
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000090_豐原區.txt	豐原區	56
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000100_東勢區.txt	東勢區	147
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000110_大甲區.txt	大甲區	85
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000120_清水區.txt	清水區	114
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000130_沙鹿區.txt	沙鹿區	53
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000140_梧棲區.txt	梧棲區	47
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000150_后里區.txt	后里區	81
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000160_神岡區.txt	神岡區	52
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000170_潭子區.txt	潭子區	32
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000180_大雅區.txt	大雅區	47
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000190_新社區.txt	新社區	113
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000200_石岡區.txt	石岡區	25
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000210_外埔區.txt	外埔區	56
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000220_大安區.txt	大安區	47
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000230_烏日區.txt	烏日區	58
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000240_大肚區.txt	大肚區	53
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000250_龍井區.txt	龍井區	71
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000260_霧峰區.txt	霧峰區	135
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000270_太平區.txt	太平區	165
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000280_大里區.txt	大里區	43
+Taichung	臺中市 Taichung	Asia/Taipei	Taichung/66000290_和平區.txt	和平區	1193
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007010_彰化市.txt	彰化市	89
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007020_鹿港鎮.txt	鹿港鎮	115
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007030_和美鎮.txt	和美鎮	54
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007040_線西鄉.txt	線西鄉	37
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007050_伸港鄉.txt	伸港鄉	53
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007060_福興鄉.txt	福興鄉	72
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007070_秀水鄉.txt	秀水鄉	43
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007080_花壇鄉.txt	花壇鄉	51
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007090_芬園鄉.txt	芬園鄉	54
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007100_員林市.txt	員林市	57
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007110_溪湖鎮.txt	溪湖鎮	45
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007120_田中鎮.txt	田中鎮	50
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007130_大村鄉.txt	大村鄉	42
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007140_埔鹽鄉.txt	埔鹽鄉	55
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007150_埔心鄉.txt	埔心鄉	26
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007160_永靖鄉.txt	永靖鄉	29
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007170_社頭鄉.txt	社頭鄉	47
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007180_二水鄉.txt	二水鄉	49
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007190_北斗鎮.txt	北斗鎮	27
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007200_二林鎮.txt	二林鎮	126
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007210_田尾鄉.txt	田尾鄉	35
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007220_埤頭鄉.txt	埤頭鄉	56
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007230_芳苑鄉.txt	芳苑鄉	178
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007240_大城鄉.txt	大城鄉	101
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007250_竹塘鄉.txt	竹塘鄉	58
+Changhua	彰化縣 Changhua	Asia/Taipei	Changhua/10007260_溪州鄉.txt	溪州鄉	97
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008010_南投市.txt	南投市	104
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008020_埔里鎮.txt	埔里鎮	237
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008030_草屯鎮.txt	草屯鎮	143
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008040_竹山鎮.txt	竹山鎮	358
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008050_集集鎮.txt	集集鎮	57
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008060_名間鄉.txt	名間鄉	108
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008070_鹿谷鄉.txt	鹿谷鄉	197
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008080_中寮鄉.txt	中寮鄉	195
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008090_魚池鄉.txt	魚池鄉	171
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008100_國姓鄉.txt	國姓鄉	289
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008110_水里鄉.txt	水里鄉	158
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008120_信義鄉.txt	信義鄉	1347
+Nantou	南投縣 Nantou	Asia/Taipei	Nantou/10008130_仁愛鄉.txt	仁愛鄉	1374
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009010_斗六市.txt	斗六市	127
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009020_斗南鎮.txt	斗南鎮	66
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009030_虎尾鎮.txt	虎尾鎮	94
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009040_西螺鎮.txt	西螺鎮	69
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009050_土庫鎮.txt	土庫鎮	64
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009060_北港鎮.txt	北港鎮	58
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009070_古坑鄉.txt	古坑鄉	233
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009080_大埤鄉.txt	大埤鄉	62
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009090_莿桐鄉.txt	莿桐鄉	77
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009100_林內鄉.txt	林內鄉	72
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009110_二崙鄉.txt	二崙鄉	87
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009120_崙背鄉.txt	崙背鄉	84
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009130_麥寮鄉.txt	麥寮鄉	164
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009140_東勢鄉.txt	東勢鄉	64
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009150_褒忠鄉.txt	褒忠鄉	47
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009160_臺西鄉.txt	臺西鄉	92
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009170_元長鄉.txt	元長鄉	103
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009180_四湖鄉.txt	四湖鄉	117
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009190_口湖鄉.txt	口湖鄉	99
+Yunlin	雲林縣 Yunlin	Asia/Taipei	Yunlin/10009200_水林鄉.txt	水林鄉	101
+ChiayiCity	嘉義市 Chiayi City	Asia/Taipei	ChiayiCity/10020010_東區.txt	東區	44
+ChiayiCity	嘉義市 Chiayi City	Asia/Taipei	ChiayiCity/10020020_西區.txt	西區	40
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010010_太保市.txt	太保市	92
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010020_朴子市.txt	朴子市	69
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010030_布袋鎮.txt	布袋鎮	111
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010040_大林鎮.txt	大林鎮	90
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010050_民雄鄉.txt	民雄鄉	116
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010060_溪口鄉.txt	溪口鄉	43
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010070_新港鄉.txt	新港鄉	91
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010080_六腳鄉.txt	六腳鄉	86
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010090_東石鄉.txt	東石鄉	108
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010100_義竹鄉.txt	義竹鄉	109
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010110_鹿草鄉.txt	鹿草鄉	77
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010120_水上鄉.txt	水上鄉	97
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010130_中埔鄉.txt	中埔鄉	181
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010140_竹崎鄉.txt	竹崎鄉	217
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010150_梅山鄉.txt	梅山鄉	165
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010160_番路鄉.txt	番路鄉	153
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010170_大埔鄉.txt	大埔鄉	219
+ChiayiCounty	嘉義縣 Chiayi County	Asia/Taipei	ChiayiCounty/10010180_阿里山鄉.txt	阿里山鄉	541
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000010_新營區.txt	新營區	54
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000020_鹽水區.txt	鹽水區	69
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000030_白河區.txt	白河區	177
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000040_柳營區.txt	柳營區	83
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000050_後壁區.txt	後壁區	96
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000060_東山區.txt	東山區	174
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000070_麻豆區.txt	麻豆區	75
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000080_下營區.txt	下營區	48
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000090_六甲區.txt	六甲區	95
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000100_官田區.txt	官田區	99
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000110_大內區.txt	大內區	99
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000120_佳里區.txt	佳里區	56
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000130_學甲區.txt	學甲區	77
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000140_西港區.txt	西港區	42
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000150_七股區.txt	七股區	191
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000160_將軍區.txt	將軍區	64
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000170_北門區.txt	北門區	88
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000180_新化區.txt	新化區	89
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000190_善化區.txt	善化區	75
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000200_新市區.txt	新市區	68
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000210_安定區.txt	安定區	46
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000220_山上區.txt	山上區	36
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000230_玉井區.txt	玉井區	104
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000240_楠西區.txt	楠西區	146
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000250_南化區.txt	南化區	237
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000260_左鎮區.txt	左鎮區	103
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000270_仁德區.txt	仁德區	66
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000280_歸仁區.txt	歸仁區	79
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000290_關廟區.txt	關廟區	72
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000300_龍崎區.txt	龍崎區	86
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000310_永康區.txt	永康區	55
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000320_東區.txt	東區	19
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000330_南區.txt	南區	40
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000340_北區.txt	北區	15
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000350_安南區.txt	安南區	161
+Tainan	臺南市 Tainan	Asia/Taipei	Tainan/67000360_安平區.txt	安平區	15
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000010_鹽埕區.txt	鹽埕區	2
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000020_鼓山區.txt	鼓山區	30
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000030_左營區.txt	左營區	30
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000040_楠梓區.txt	楠梓區	40
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000050_三民區.txt	三民區	22
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000060_新興區.txt	新興區	4
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000070_前金區.txt	前金區	1
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000080_苓雅區.txt	苓雅區	15
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000090_前鎮區.txt	前鎮區	27
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000100_旗津區.txt	旗津區	19
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000110_小港區.txt	小港區	75
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000120_鳳山區.txt	鳳山區	37
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000130_林園區.txt	林園區	49
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000140_大寮區.txt	大寮區	98
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000150_大樹區.txt	大樹區	93
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000160_大社區.txt	大社區	32
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000170_仁武區.txt	仁武區	54
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000180_鳥松區.txt	鳥松區	34
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000190_岡山區.txt	岡山區	70
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000200_橋頭區.txt	橋頭區	35
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000210_燕巢區.txt	燕巢區	96
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000220_田寮區.txt	田寮區	125
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000230_阿蓮區.txt	阿蓮區	47
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000240_路竹區.txt	路竹區	70
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000250_湖內區.txt	湖內區	30
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000260_茄萣區.txt	茄萣區	24
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000270_永安區.txt	永安區	35
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000280_彌陀區.txt	彌陀區	20
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000290_梓官區.txt	梓官區	14
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000300_旗山區.txt	旗山區	124
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000310_美濃區.txt	美濃區	164
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000320_六龜區.txt	六龜區	245
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000330_甲仙區.txt	甲仙區	162
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000340_杉林區.txt	杉林區	145
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000350_內門區.txt	內門區	126
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000360_茂林區.txt	茂林區	233
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000370_桃源區.txt	桃源區	927
+Kaohsiung	高雄市 Kaohsiung	Asia/Taipei	Kaohsiung/64000380_那瑪夏區.txt	那瑪夏區	186
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013010_屏東市.txt	屏東市	89
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013020_潮州鎮.txt	潮州鎮	60
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013030_東港鎮.txt	東港鎮	42
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013040_恆春鎮.txt	恆春鎮	196
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013050_萬丹鄉.txt	萬丹鄉	84
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013060_長治鄉.txt	長治鄉	63
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013070_麟洛鄉.txt	麟洛鄉	18
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013080_九如鄉.txt	九如鄉	59
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013090_里港鄉.txt	里港鄉	98
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013100_鹽埔鄉.txt	鹽埔鄉	83
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013110_高樹鄉.txt	高樹鄉	133
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013120_萬巒鄉.txt	萬巒鄉	85
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013130_內埔鄉.txt	內埔鄉	102
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013140_竹田鄉.txt	竹田鄉	42
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013150_新埤鄉.txt	新埤鄉	75
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013160_枋寮鄉.txt	枋寮鄉	84
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013170_新園鄉.txt	新園鄉	63
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013180_崁頂鄉.txt	崁頂鄉	31
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013190_林邊鄉.txt	林邊鄉	25
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013200_南州鄉.txt	南州鄉	25
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013210_佳冬鄉.txt	佳冬鄉	45
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013220_琉球鄉.txt	琉球鄉	11
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013230_車城鄉.txt	車城鄉	82
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013240_滿州鄉.txt	滿州鄉	182
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013250_枋山鄉.txt	枋山鄉	24
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013260_三地門鄉.txt	三地門鄉	222
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013270_霧臺鄉.txt	霧臺鄉	284
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013280_瑪家鄉.txt	瑪家鄉	84
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013290_泰武鄉.txt	泰武鄉	153
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013300_來義鄉.txt	來義鄉	201
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013310_春日鄉.txt	春日鄉	176
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013320_獅子鄉.txt	獅子鄉	372
+Pingtung	屏東縣 Pingtung	Asia/Taipei	Pingtung/10013330_牡丹鄉.txt	牡丹鄉	226
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002010_宜蘭市.txt	宜蘭市	43
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002020_羅東鎮.txt	羅東鎮	16
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002030_蘇澳鎮.txt	蘇澳鎮	125
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002040_頭城鎮.txt	頭城鎮	136
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002050_礁溪鄉.txt	礁溪鄉	142
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002060_壯圍鄉.txt	壯圍鄉	54
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002070_員山鄉.txt	員山鄉	176
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002080_冬山鄉.txt	冬山鄉	107
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002090_五結鄉.txt	五結鄉	57
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002100_三星鄉.txt	三星鄉	121
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002110_大同鄉.txt	大同鄉	866
+Yilan	宜蘭縣 Yilan	Asia/Taipei	Yilan/10002120_南澳鄉.txt	南澳鄉	642
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015010_花蓮市.txt	花蓮市	42
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015020_鳳林鎮.txt	鳳林鎮	163
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015030_玉里鎮.txt	玉里鎮	275
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015040_新城鄉.txt	新城鄉	38
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015050_吉安鄉.txt	吉安鄉	87
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015060_壽豐鄉.txt	壽豐鄉	288
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015070_光復鄉.txt	光復鄉	182
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015080_豐濱鄉.txt	豐濱鄉	169
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015090_瑞穗鄉.txt	瑞穗鄉	196
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015100_富里鄉.txt	富里鄉	217
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015110_秀林鄉.txt	秀林鄉	1418
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015120_萬榮鄉.txt	萬榮鄉	497
+Hualien	花蓮縣 Hualien	Asia/Taipei	Hualien/10015130_卓溪鄉.txt	卓溪鄉	815
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014010_臺東市.txt	臺東市	155
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014020_成功鎮.txt	成功鎮	174
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014030_關山鎮.txt	關山鎮	80
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014040_卑南鄉.txt	卑南鄉	420
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014050_鹿野鄉.txt	鹿野鄉	106
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014060_池上鄉.txt	池上鄉	106
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014070_東河鄉.txt	東河鄉	268
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014080_長濱鄉.txt	長濱鄉	197
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014090_太麻里鄉.txt	太麻里鄉	143
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014100_大武鄉.txt	大武鄉	81
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014110_綠島鄉.txt	綠島鄉	20
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014120_海端鄉.txt	海端鄉	651
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014130_延平鄉.txt	延平鄉	409
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014140_金峰鄉.txt	金峰鄉	319
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014150_達仁鄉.txt	達仁鄉	328
+Taitung	臺東縣 Taitung	Asia/Taipei	Taitung/10014160_蘭嶼鄉.txt	蘭嶼鄉	59
+Penghu	澎湖縣 Penghu	Asia/Taipei	Penghu/10016010_馬公市.txt	馬公市	44
+Penghu	澎湖縣 Penghu	Asia/Taipei	Penghu/10016020_湖西鄉.txt	湖西鄉	50
+Penghu	澎湖縣 Penghu	Asia/Taipei	Penghu/10016030_白沙鄉.txt	白沙鄉	31
+Penghu	澎湖縣 Penghu	Asia/Taipei	Penghu/10016040_西嶼鄉.txt	西嶼鄉	26
+Penghu	澎湖縣 Penghu	Asia/Taipei	Penghu/10016050_望安鄉.txt	望安鄉	24
+Penghu	澎湖縣 Penghu	Asia/Taipei	Penghu/10016060_七美鄉.txt	七美鄉	9
+Kinmen	金門縣 Kinmen	Asia/Taipei	Kinmen/09020010_金城鎮.txt	金城鎮	31
+Kinmen	金門縣 Kinmen	Asia/Taipei	Kinmen/09020020_金沙鎮.txt	金沙鎮	76
+Kinmen	金門縣 Kinmen	Asia/Taipei	Kinmen/09020030_金湖鎮.txt	金湖鎮	58
+Kinmen	金門縣 Kinmen	Asia/Taipei	Kinmen/09020040_金寧鄉.txt	金寧鄉	58
+Kinmen	金門縣 Kinmen	Asia/Taipei	Kinmen/09020050_烈嶼鄉.txt	烈嶼鄉	31
+Kinmen	金門縣 Kinmen	Asia/Taipei	Kinmen/09020060_烏坵鄉.txt	烏坵鄉	1
+Lienchiang	連江縣 Lienchiang	Asia/Taipei	Lienchiang/09007010_南竿鄉.txt	南竿鄉	14
+Lienchiang	連江縣 Lienchiang	Asia/Taipei	Lienchiang/09007020_北竿鄉.txt	北竿鄉	17
+Lienchiang	連江縣 Lienchiang	Asia/Taipei	Lienchiang/09007030_莒光鄉.txt	莒光鄉	5
+Lienchiang	連江縣 Lienchiang	Asia/Taipei	Lienchiang/09007040_東引鄉.txt	東引鄉	6

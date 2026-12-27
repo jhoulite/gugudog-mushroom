@@ -1,0 +1,10 @@
+code	name	roman	points_before	points_after	file	region
+60410	Brighton	brighton	295	287	60410_Brighton.txt	Greater Hobart
+61410	Clarence	clarence	647	636	61410_Clarence.txt	Greater Hobart
+62610	Glenorchy	glenorchy	207	200	62610_Glenorchy.txt	Greater Hobart
+62810	Hobart	hobart	131	130	62810_Hobart.txt	Greater Hobart
+63610	Kingborough	kingborough	1242	1169	63610_Kingborough.txt	Greater Hobart
+64010	Launceston	launceston	2372	2025	64010_Launceston.txt	Launceston
+64210	Meander Valley	meander_valley	5620	4190	64210_Meander_Valley.txt	Launceston
+64810	Sorell	sorell	995	961	64810_Sorell.txt	Greater Hobart
+65810	West Tamar	west_tamar	1156	1069	65810_West_Tamar.txt	Launceston

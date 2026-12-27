@@ -1,0 +1,9 @@
+code	name	roman	points	lat_min	lat_max	lon_min	lon_max	file	region	population_2024
+20570	Ballarat	ballarat	1176	-37.709	-37.325	143.604	143.948	20570_Ballarat.txt	Ballarat	121050
+22620	Greater Bendigo	greater_bendigo	4694	-37.053	-36.389	144.028	144.852	22620_Greater_Bendigo.txt	Bendigo	125805
+22750	Greater Geelong	greater_geelong	2014	-38.301	-37.805	144.204	144.716	22750_Greater_Geelong.txt	Geelong	289565
+22830	Greater Shepparton	greater_shepparton	3780	-36.693	-36.165	145.036	145.796	22830_Greater_Shepparton.txt	Shepparton - Mooroopna	69874
+24780	Mildura	mildura	33941	-35.741	-33.981	140.964	142.740	24780_Mildura.txt	Mildura - Buronga	57626
+26080	Queenscliffe	queenscliffe	15	-38.285	-38.245	144.604	144.700	26080_Queenscliffe.txt	Geelong	3302
+26490	Surf Coast	surf_coast	2495	-38.573	-38.109	143.828	144.404	26490_Surf_Coast.txt	Geelong	39928
+27170	Wodonga	wodonga	679	-36.253	-36.037	146.708	147.068	27170_Wodonga.txt	Albury - Wodonga	44824

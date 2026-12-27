@@ -1,0 +1,19 @@
+code	name	roman	points	lat_min	lat_max	lon_min	lon_max	file	region	population_2024
+31000	Brisbane	brisbane	1914	-27.653	-27.029	152.684	153.468	31000_Brisbane.txt	Greater Brisbane	1355640
+31820	Bundaberg	bundaberg	8990	-25.429	-24.517	151.348	152.628	31820_Bundaberg.txt	Bundaberg	106146
+32080	Cairns	cairns	2243	-17.501	-16.709	145.620	146.076	32080_Cairns.txt	Cairns	178104
+33220	Fraser Coast	fraser_coast	9966	-25.981	-24.701	151.988	153.356	33220_Fraser_Coast.txt	Hervey Bay	120685
+33430	Gold Coast	gold_coast	1910	-28.261	-27.693	153.172	153.548	33430_Gold_Coast.txt	Gold Coast - Tweed Heads	681389
+33960	Ipswich	ipswich	1564	-27.861	-27.493	152.388	152.940	33960_Ipswich.txt	Greater Brisbane	259886
+34530	Livingstone	livingstone	16154	-23.533	-21.941	149.372	151.076	34530_Livingstone.txt	Rockhampton	42849
+34590	Logan	logan	1373	-27.933	-27.589	152.804	153.284	34590_Logan.txt	Greater Brisbane	392339
+34770	Mackay	mackay	10351	-21.765	-20.397	148.156	149.908	34770_Mackay.txt	Mackay	128361
+35010	Moreton Bay	moreton_bay	2916	-27.421	-26.797	152.660	153.204	35010_Moreton_Bay.txt	Greater Brisbane	522494
+35740	Noosa	noosa	1227	-26.493	-26.141	152.764	153.116	35740_Noosa.txt	Sunshine Coast	59274
+36250	Redland	redland	770	-27.733	-27.389	153.180	153.540	36250_Redland.txt	Greater Brisbane	170225
+36370	Rockhampton	rockhampton	9078	-23.845	-22.989	149.676	150.876	36370_Rockhampton.txt	Rockhampton	85334
+36510	Scenic Rim	scenic_rim	6097	-28.357	-27.717	152.380	153.236	36510_Scenic_Rim.txt	Greater Brisbane	46036
+36580	Somerset	somerset	7635	-27.565	-26.453	152.076	152.756	36580_Somerset.txt	Greater Brisbane	26579
+36720	Sunshine Coast	sunshine_coast	3195	-26.981	-26.437	152.556	153.148	36720_Sunshine_Coast.txt	Sunshine Coast	375328
+36910	Toowoomba	toowoomba	18498	-28.189	-26.773	150.708	152.228	36910_Toowoomba.txt	Toowoomba	184377
+37010	Townsville	townsville	5012	-19.781	-18.925	146.148	147.116	37010_Townsville.txt	Townsville	204541

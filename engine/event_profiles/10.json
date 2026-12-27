@@ -1,0 +1,7 @@
+{
+  "month": "2026-10",
+  "cap_hsv": {"h": [5, 22], "s_min": 110, "v_min": 150},
+  "min_cap_area": 2000,
+  "giant_area": 12000,
+  "note": "等同 detect.py 的內建預設值（萬聖節橘帽）。"
+}

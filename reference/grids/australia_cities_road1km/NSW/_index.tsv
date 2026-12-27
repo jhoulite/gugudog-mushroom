@@ -1,0 +1,14 @@
+code	name	roman	points_before	points_after	file	region
+10050	Albury	albury	474	459	10050_Albury.txt	Albury - Wodonga
+11720	Cessnock	cessnock	2961	2573	11720_Cessnock.txt	Newcastle - Maitland
+11800	Coffs Harbour	coffs_harbour	1716	1663	11800_Coffs_Harbour.txt	Coffs Harbour
+14650	Lake Macquarie	lake_macquarie	979	975	14650_Lake_Macquarie.txt	Newcastle - Maitland
+15050	Maitland	maitland	589	569	15050_Maitland.txt	Newcastle - Maitland
+15900	Newcastle	newcastle	286	282	15900_Newcastle.txt	Newcastle - Maitland
+16380	Port Macquarie-Hastings	port_macquarie_hastings	5456	4416	16380_Port_Macquarie_Hastings.txt	Port Macquarie
+16400	Port Stephens	port_stephens	1293	1225	16400_Port_Stephens.txt	Newcastle - Maitland
+16490	Queanbeyan-Palerang	queanbeyan_palerang	8244	5981	16490_Queanbeyan_Palerang.txt	Canberra - Queanbeyan
+16900	Shellharbour	shellharbour	226	226	16900_Shellharbour.txt	Wollongong
+17550	Tweed	tweed	1877	1760	17550_Tweed.txt	Gold Coast - Tweed Heads
+17750	Wagga Wagga	wagga_wagga	7455	5287	17750_Wagga_Wagga.txt	Wagga Wagga
+18450	Wollongong	wollongong	1047	1010	18450_Wollongong.txt	Wollongong

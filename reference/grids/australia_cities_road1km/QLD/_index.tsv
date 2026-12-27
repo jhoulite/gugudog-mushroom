@@ -1,0 +1,19 @@
+code	name	roman	points_before	points_after	file	region
+31000	Brisbane	brisbane	1914	1844	31000_Brisbane.txt	Greater Brisbane
+31820	Bundaberg	bundaberg	8990	6042	31820_Bundaberg.txt	Bundaberg
+32080	Cairns	cairns	2243	1367	32080_Cairns.txt	Cairns
+33220	Fraser Coast	fraser_coast	9966	6462	33220_Fraser_Coast.txt	Hervey Bay
+33430	Gold Coast	gold_coast	1910	1786	33430_Gold_Coast.txt	Gold Coast - Tweed Heads
+33960	Ipswich	ipswich	1564	1505	33960_Ipswich.txt	Greater Brisbane
+34530	Livingstone	livingstone	16154	5749	34530_Livingstone.txt	Rockhampton
+34590	Logan	logan	1373	1330	34590_Logan.txt	Greater Brisbane
+34770	Mackay	mackay	10351	5541	34770_Mackay.txt	Mackay
+35010	Moreton Bay	moreton_bay	2916	2856	35010_Moreton_Bay.txt	Greater Brisbane
+35740	Noosa	noosa	1227	1126	35740_Noosa.txt	Sunshine Coast
+36250	Redland	redland	770	734	36250_Redland.txt	Greater Brisbane
+36370	Rockhampton	rockhampton	9078	3989	36370_Rockhampton.txt	Rockhampton
+36510	Scenic Rim	scenic_rim	6097	4841	36510_Scenic_Rim.txt	Greater Brisbane
+36580	Somerset	somerset	7635	5738	36580_Somerset.txt	Greater Brisbane
+36720	Sunshine Coast	sunshine_coast	3195	3102	36720_Sunshine_Coast.txt	Sunshine Coast
+36910	Toowoomba	toowoomba	18498	13436	36910_Toowoomba.txt	Toowoomba
+37010	Townsville	townsville	5012	3270	37010_Townsville.txt	Townsville

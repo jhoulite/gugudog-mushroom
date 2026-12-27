@@ -1,0 +1,14 @@
+code	name	roman	points	lat_min	lat_max	lon_min	lon_max	file	region	population_2024
+10050	Albury	albury	474	-36.109	-35.917	146.820	147.092	10050_Albury.txt	Albury - Wodonga	58317
+11720	Cessnock	cessnock	2961	-33.133	-32.653	150.812	151.620	11720_Cessnock.txt	Newcastle - Maitland	69352
+11800	Coffs Harbour	coffs_harbour	1716	-30.445	-29.901	152.804	153.260	11800_Coffs_Harbour.txt	Coffs Harbour	81248
+14650	Lake Macquarie	lake_macquarie	979	-33.197	-32.877	151.332	151.732	14650_Lake_Macquarie.txt	Newcastle - Maitland	221859
+15050	Maitland	maitland	589	-32.805	-32.613	151.404	151.740	15050_Maitland.txt	Newcastle - Maitland	98163
+15900	Newcastle	newcastle	286	-32.957	-32.797	151.612	151.796	15900_Newcastle.txt	Newcastle - Maitland	176860
+16380	Port Macquarie-Hastings	port_macquarie_hastings	5456	-31.725	-31.117	152.068	152.972	16380_Port_Macquarie_Hastings.txt	Port Macquarie	90835
+16400	Port Stephens	port_stephens	1293	-32.877	-32.581	151.596	152.196	16400_Port_Stephens.txt	Newcastle - Maitland	78906
+16490	Queanbeyan-Palerang	queanbeyan_palerang	8244	-36.005	-34.909	149.132	150.212	16490_Queanbeyan_Palerang.txt	Canberra - Queanbeyan	66855
+16900	Shellharbour	shellharbour	226	-34.637	-34.541	150.644	150.900	16900_Shellharbour.txt	Wollongong	81566
+17550	Tweed	tweed	1877	-28.541	-28.165	153.116	153.580	17550_Tweed.txt	Gold Coast - Tweed Heads	99793
+17750	Wagga Wagga	wagga_wagga	7455	-35.557	-34.813	146.780	147.924	17750_Wagga_Wagga.txt	Wagga Wagga	68951
+18450	Wollongong	wollongong	1047	-34.549	-34.133	150.644	151.060	18450_Wollongong.txt	Wollongong	221894
