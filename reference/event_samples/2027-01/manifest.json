@@ -1,0 +1,13 @@
+{
+  "month": "2027-01",
+  "note": "活動菇外觀樣本；重新校準 detect.py 色域/尺寸用。",
+  "samples": [
+    {
+      "file": "normal_attacked.png",
+      "people": "5 人（免券位已滿）",
+      "size": "一般",
+      "slot": "normal_attacked"
+    }
+  ],
+  "updated": "2027-01-01T06:53:38Z"
+}

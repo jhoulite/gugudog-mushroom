@@ -117,7 +117,7 @@
 - 原因：BlueStacks 更新後，皮克敏走完 logo 就黑畫面（換三個版本都裝過），已移除。同一版皮克敏（159.5）在 Android Studio 模擬器上正常。
 - 虛擬手機 `GuguDog_Pixel2`：Pixel 2、Android 13、Google Play 版，用根目錄的 `setup.sh` 建立（一次裝好全部，設定在 `engine/avd_config.ini`）。**虛擬手機的磁碟檔有使用者的登入資料，不能進 repo**（`.gitignore` 已擋）。設定與原因見 `docs/STARTUP_CHECK.md`。
 - 所有腳本改由 `engine/device.sh` 找虛擬手機；縮放改用 `engine/pinch/`；指北針改成自動找位置。環境變數 `BS_ADB`、`BS_ADB_DEV` 改名為 `PIKMIN_ADB`、`PIKMIN_ADB_DEV`。
-- ⚠️ **1 月活動菇還沒校準**：紅帽、金色圓點、金色帽緣（在澳洲 Renmark 看到，名稱未確認）。使用中的設定仍是 12 月，掃不到 1 月的菇。
+- ⚠️ **1 月活動菇「華麗蘑菇」還沒校準**：紅帽、金色圓點、金色帽緣（名稱由使用者確認）。已有樣本 `reference/event_samples/2027-01/normal_attacked.png`（東京水天宮前，3 顆完整的一般菇，都是 5 人）；還缺必要的「巨大・沒人打」和「一般・沒人打」。使用中的設定仍是 12 月，掃不到 1 月的菇。
 - ⚠️ 已知漏抓：紅點被上方另一顆菇蓋住一角時，不會認成可打的菇（座標仍會保留）。和換模擬器無關，還沒修。
 
 **2026-12-26 新增（啟動檢查 + App 圖示）**：
@@ -629,6 +629,6 @@ engine/scan_coords.sh reference/grids/taiwan_land_coords.txt --both --slot free2
 - detect.py 偵測門檻/邏輯在 `HANDOFF.md 第 3 節`（別重新推導，尤其圓度 0.68、人數左右兩側）。
 
 ### 待使用者提供（仍缺）
-- 11 月活動菇的名稱（圖鑑裡留空，不要猜）；1～9 月的活動菇樣本（每月一次，校準後可年年沿用）。
+- 11 月活動菇的名稱（圖鑑裡留空，不要猜）；2～9 月的活動菇樣本（每月一次，校準後可年年沿用）。
 - （可選）N=1~3 的「有人打但還有空位」截圖，用來再驗證 OCR 數字準度。
 - 模擬定位可能違反 Pikmin Bloom 的服務條款，帳號有被停權的風險。
