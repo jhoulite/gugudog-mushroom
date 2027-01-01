@@ -34,7 +34,8 @@ TILT_OK = 3.0          # 指北針量測本身約有 1.5 度誤差
 MAX_PINCH = 4
 
 HINT_INSTALL = "請先安裝 Android Studio，再按「重新檢查」。"
-HINT_CREATE = "請在終端機執行 engine/create_avd.sh 建立虛擬手機，再按「重新檢查」。"
+HINT_CREATE = "請在終端機執行專案裡的 setup.sh 建立虛擬手機，再按「重新檢查」。"
+HINT_GET = "請在虛擬手機的 Play 商店登入 Google、安裝 Pikmin Bloom，再登入遊戲並允許定位。完成後按「重新檢查」。"
 HINT_POPUP = "可能有通知或彈窗擋住。請先關掉，回到首頁或地圖，再按「重新檢查」。"
 HINT_LOST = "請確認虛擬手機還開著，再按「重新檢查」。"
 
@@ -108,6 +109,11 @@ class Device:
     def foreground(self):
         m = re.search(r"topResumedActivity=.*? ([\w.]+)/", self._shell("dumpsys activity activities"))
         return m.group(1) if m else ""
+
+    def has_pikmin(self): return "package:" in self._shell(f"pm path {PIKMIN}")
+
+    def open_store(self):
+        self._shell(f"am start -a android.intent.action.VIEW -d 'market://details?id={PIKMIN}'")
 
     def open_pikmin(self):
         self._shell(f"monkey -p {PIKMIN} -c android.intent.category.LAUNCHER 1")
@@ -255,6 +261,11 @@ def run(dev, open_apps, say):
     try:
         dev.use_fast_network()
         load_timeout = 4
+        if not dev.has_pikmin():
+            if open_apps:
+                dev.open_store()
+            items["pikmin"] = "problem", "還沒安裝皮克敏"
+            return result(HINT_GET, "到 Play 商店安裝皮克敏")
         if dev.foreground() != PIKMIN:
             if not open_apps:
                 items["pikmin"] = "problem", "皮克敏沒開"

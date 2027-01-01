@@ -35,3 +35,9 @@ reference/images/*
 !reference/images/map_giant_event_mushroom.webp
 !reference/images/map_normal_event_mushroom.webp
 !reference/images/map_one_available.webp
+
+# 虛擬手機的磁碟與金鑰（含 Google、遊戲登入資料），絕對不能上傳
+*.avd/
+*.img
+*.qcow2
+adbkey*

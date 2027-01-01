@@ -74,25 +74,49 @@ flowchart LR
 
 介面風格「塗鴉本」的配色、字級與元件規格見 [app/design/](app/design/)。
 
-## 安裝與測試
+## 安裝
 
-需要 macOS 13 以上（Apple 晶片）、Python 3.12 以上、Xcode Command Line Tools。掃描功能另外需要 Android Studio 的模擬器（用 [`engine/create_avd.sh`](engine/create_avd.sh) 建立虛擬手機）。
+需要 Apple 晶片的 Mac、macOS 13 以上、約 15 GB 可用空間。
 
-建立 Python 環境：
+### 1. 下載 Android Studio
+
+皮克敏在 Android 虛擬手機裡執行，所以要先有 Android Studio：
+
+1. 到 [Android Studio 官網](https://developer.android.com/studio)下載並安裝。
+2. 打開一次，照預設值完成初次設定，就可以關掉。之後不用再開它。
+
+另外需要 [Python 3.12 以上](https://www.python.org/downloads/)，以及 Xcode Command Line Tools（執行 `xcode-select --install`）。
+
+### 2. 安裝咕咕狗
+
 ```bash
-python3 -m venv engine/venv && engine/venv/bin/pip install -r engine/requirements.txt
+git clone https://github.com/jhoulite/gugudog-mushroom.git && cd gugudog-mushroom && ./setup.sh
 ```
-編譯文字辨識工具：
+
+[`setup.sh`](setup.sh) 會準備好所有東西：Python 環境、文字辨識工具、虛擬手機，並打包、打開 App。缺少什麼會直接告訴你，也可以重複執行。過程中會從 Google 下載 Android 系統，出現授權條款時，同意請輸入 `y`。
+
+### 3. 在虛擬手機裡下載皮克敏
+
+1. 在咕咕狗上方按「**開啟虛擬手機和皮克敏**」，虛擬手機會打開 Play 商店。
+2. 登入你的 Google 帳號。
+3. 回到咕咕狗，按「**到 Play 商店安裝皮克敏**」，在虛擬手機裡安裝 Pikmin Bloom。
+4. 打開遊戲，登入並允許定位。
+5. 在咕咕狗按「**重新檢查**」，看到「準備完成」就可以開始掃描。
+
+之後每次只要打開咕咕狗，按「開啟虛擬手機和皮克敏」就好。
+
+> 虛擬手機的設定在 [`engine/avd_config.ini`](engine/avd_config.ini)，只有記憶體、鍵盤這類硬體設定。Google 和遊戲的登入資料只存在你自己的電腦，不在這個專案裡。
+>
+> 活動菇每個月不同，目前校準到 12 月的「奇異蘑菇」。新的月份要先校準才掃得到。
+
+### 只想看 App 或跑測試
+
+不需要 Android Studio：
 ```bash
-swiftc engine/ocr.swift -o engine/ocr
+./setup.sh --no-phone
 ```
-執行測試與評估（不需要模擬器）：
 ```bash
 (cd engine && venv/bin/python -m unittest discover -s tests) && python3 eval/run_eval.py
-```
-打包並開啟 App：
-```bash
-app/build_app.sh && open app/GuguDogMushroom.app
 ```
 MCP server 的安裝見 [mcp_server/README.md](mcp_server/README.md)。
 

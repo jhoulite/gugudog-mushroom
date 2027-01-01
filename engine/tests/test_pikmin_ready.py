@@ -26,6 +26,7 @@ class FakeDevice:
         self.sea = kw.get("sea", False)
         self.dies = kw.get("dies", False)
         self.lost_opens = kw.get("lost_opens", 0)
+        self.pikmin_installed, self.store_opened = kw.get("pikmin_installed", True), False
         self.touches, self.t = [], 0.0
 
     def installed(self): return self.is_installed
@@ -38,6 +39,8 @@ class FakeDevice:
     def sleep(self, s): self.t += s
     def now(self): return self.t
     def open_phone(self): self.is_running, self.app = True, "home"
+    def has_pikmin(self): return self.pikmin_installed
+    def open_store(self): self.store_opened = True
     def open_pikmin(self):
         self.lost_opens -= 1
         if self.lost_opens < 0: self.app, self.screen = PIKMIN, "home"
@@ -128,13 +131,21 @@ class Flow(unittest.TestCase):
     def test_phone_not_created_explains_how(self):
         r, s = self.run_it(FakeDevice(created=False))
         self.assertEqual(s, {"emulator": "problem", "phone": "skipped", "pikmin": "skipped"})
-        self.assertIn("create_avd.sh", r["hint"])
+        self.assertIn("setup.sh", r["hint"])
 
     def test_phone_closed_offers_open(self):
         d = FakeDevice(running=False); r, s = self.run_it(d)
         self.assertEqual(s, {"emulator": "ok", "phone": "problem", "pikmin": "skipped"})
         self.assertIn("虛擬手機", r["open_label"])
         self.assertFalse(d.is_running)
+
+    def test_new_phone_without_pikmin_goes_to_store(self):
+        d = FakeDevice(pikmin_installed=False, app="home"); r, s = self.run_it(d)
+        self.assertEqual(s, {"emulator": "ok", "phone": "ok", "pikmin": "problem"})
+        self.assertIn("Play 商店", r["open_label"]); self.assertFalse(d.store_opened)     # 沒按按鈕就不動手機
+        d = FakeDevice(pikmin_installed=False, running=False)
+        r = PR.run(d, True, lambda t: None)
+        self.assertTrue(d.store_opened); self.assertFalse(r["ready"]); self.assertEqual(d.touches, [])
 
     def test_phone_that_never_answers_gives_up(self):
         r, s = self.run_it(FakeDevice(answers=False))

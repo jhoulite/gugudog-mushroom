@@ -115,7 +115,7 @@
 
 **2027-01-01 改接 Android Studio 模擬器**：
 - 原因：BlueStacks 更新後，皮克敏走完 logo 就黑畫面（換三個版本都裝過），已移除。同一版皮克敏（159.5）在 Android Studio 模擬器上正常。
-- 虛擬手機 `GuguDog_Pixel2`：Pixel 2、Android 13、Google Play 版，用 `engine/create_avd.sh` 建立。設定與原因見 `docs/STARTUP_CHECK.md`。
+- 虛擬手機 `GuguDog_Pixel2`：Pixel 2、Android 13、Google Play 版，用根目錄的 `setup.sh` 建立（一次裝好全部，設定在 `engine/avd_config.ini`）。**虛擬手機的磁碟檔有使用者的登入資料，不能進 repo**（`.gitignore` 已擋）。設定與原因見 `docs/STARTUP_CHECK.md`。
 - 所有腳本改由 `engine/device.sh` 找虛擬手機；縮放改用 `engine/pinch/`；指北針改成自動找位置。環境變數 `BS_ADB`、`BS_ADB_DEV` 改名為 `PIKMIN_ADB`、`PIKMIN_ADB_DEV`。
 - ⚠️ **1 月活動菇還沒校準**：紅帽、金色圓點、金色帽緣（在澳洲 Renmark 看到，名稱未確認）。使用中的設定仍是 12 月，掃不到 1 月的菇。
 - ⚠️ 已知漏抓：紅點被上方另一顆菇蓋住一角時，不會認成可打的菇（座標仍會保留）。和換模擬器無關，還沒修。
@@ -123,7 +123,7 @@
 **2026-12-26 新增（啟動檢查 + App 圖示）**：
 - App 啟動時檢查模擬器安裝 → 虛擬手機 → 皮克敏畫面，並把地圖調成縮到最小、置中、朝北；視窗最上方有狀態列。設計與實測事實見 `docs/STARTUP_CHECK.md`。
 - 程式：`engine/screen_state.py`（看截圖判斷畫面）、`engine/pikmin_ready.py [--open]`（流程，可單獨執行）、App 的 `StartupCheck.swift`／`AppState+StartupCheck.swift`／`StartupCheckBar.swift`。
-- 測試：`cd engine && venv/bin/python -m unittest discover -s tests`（32 項，不需要模擬器）。
+- 測試：`cd engine && venv/bin/python -m unittest discover -s tests`（33 項，不需要模擬器）。
 - 檢查中按下掃描／剪枝／前往會排隊，等檢查結束才開始；從終端機跑的掃描也會被偵測到，不會去動畫面。
 - ⚠️ 遊戲改版換按鈕圖案時會認不出畫面 → 重截 `engine/ui_templates/` 的四張小圖即可。
 - ⚠️ 尚未實機驗證：沒安裝 BlueStacks、ADB 關閉、真正的夜間地圖（遊戲日夜看裝置時鐘，不看地點）。
@@ -503,7 +503,7 @@ macApp_guguDog_findMushroom/
 │   ├── loc_move.sh     ← ★★設定位（ADB cmd location，~14s/點）
 │   ├── screen_state.py ← ★看截圖判斷畫面（首頁/步行/地圖/其他、有沒有置中）；樣板在 ui_templates/
 │   ├── pikmin_ready.py ← ★啟動檢查；--fix-map 供掃描/剪枝途中把畫面調回地圖
-│   ├── tests/          ← 啟動檢查與畫面判斷的測試（32 項，不需要模擬器）
+│   ├── tests/          ← 啟動檢查與畫面判斷的測試（33 項，不需要模擬器）
 │   ├── scan_coords.sh / scan_filter.py    ← ★完整巡座標迴圈 / 單張篩選（--slot noone/free2/any）
 │   ├── prune_coords.sh / prune_filter.py  ← ★座標表剪枝 / 單張判定（寫 .partial，完成才 mv）
 │   ├── land_filter.py  ← 排除海上（純標準庫；資料在 reference/geo/）

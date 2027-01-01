@@ -15,7 +15,8 @@
 | 狀況 | 處理 |
 |---|---|
 | 沒安裝 | 提醒 |
-| 虛擬手機沒建立 | 說明要執行 `engine/create_avd.sh` |
+| 虛擬手機沒建立 | 說明要執行 `setup.sh` |
+| 皮克敏沒安裝 | 按鈕會打開虛擬手機的 Play 商店；登入、安裝由使用者自己做 |
 | 虛擬手機或皮克敏沒開 | 給「開啟」鈕，開好後自動接著檢查 |
 | 皮克敏首頁 | 按羅盤 → 步行畫面 → 地圖 |
 | 步行畫面 | 按地圖鈕 |
@@ -39,6 +40,7 @@
 - 不採用：只提醒、不調整。檢查縮放本來就會動到畫面，直接調好比較省事。
 
 ## 虛擬手機的設定與原因（2027-01-01 實測）
+設定檔是 `engine/avd_config.ini`，由 `create_avd.sh` 套用。登入資料在 `~/.android/avd/`，不在專案裡。
 - **Pixel 2、1080×1920、Android 13、Google Play 版**。按鈕位置只在 9:16 驗證過。
 - **隱藏導覽列**（`hw.mainKeys=yes`）：顯示的話，遊戲按鈕會往上移 63px，認不到。
 - **關掉實體鍵盤**（`hw.keyboard=no`）：開著的話，遊戲會把螢幕鍵盤收掉，不能輸入。
@@ -68,4 +70,4 @@
 
 ## 維護
 - 遊戲改版換了按鈕圖案，會全部認成「其他畫面」：重截 `engine/ui_templates/` 的四張小圖。
-- 改完跑 `cd engine && venv/bin/python -m unittest discover -s tests`（32 項，不需要模擬器）。
+- 改完跑 `cd engine && venv/bin/python -m unittest discover -s tests`（33 項，不需要模擬器）。

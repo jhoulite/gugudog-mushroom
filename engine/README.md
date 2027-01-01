@@ -4,7 +4,8 @@ Mac App 底層呼叫這裡的程式。先看專案根目錄的 `HANDOFF.md`。
 
 ## 檔案
 - `detect.py` — 主程式（OpenCV 偵測 + 擷取/OCR/停 Surroga 的編排）。**需要 Python venv**。
-- `create_avd.sh` — 建立咕咕狗用的虛擬手機（Pixel 2、Android 13、1080×1920），只要做一次。
+- `create_avd.sh` — 建立咕咕狗用的虛擬手機（Pixel 2、Android 13、1080×1920），只要做一次；缺的 Android 工具會自動下載。通常由根目錄的 `setup.sh` 呼叫。
+- `avd_config.ini` — 虛擬手機的硬體設定與原因。
 - `device.sh` — 找到虛擬手機，設定 `ADB`、`DEV`，給其他腳本 source。認名稱 `GuguDog_Pixel2`，不會誤用別台。可用 `PIKMIN_ADB`、`PIKMIN_AVD`、`PIKMIN_ADB_DEV` 覆寫。
 - `pinch/` — 兩指縮放的小工具（`Pinch.java` 原始碼、編譯好的 `pinch.jar`）。重編：`javac --release 11 -cp <SDK>/platforms/<版本>/android.jar Pinch.java`，再用 `build-tools/<版本>/d8 --min-api 29 --output pinch.jar Pinch.class`。
 - `loc_setup.sh` — **階段 2 定位：一次性設定**（每次虛擬手機重開後跑；掃描會自動跑）：建 gps/network/fused 測試供應器。

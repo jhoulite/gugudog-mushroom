@@ -25,7 +25,7 @@ SIGN_ID="${CODESIGN_ID:-}"
 if [ -z "$SIGN_ID" ]; then
   SIGN_ID=$(security find-identity -v -p codesigning 2>/dev/null \
     | grep -E '"(Apple Development|Developer ID Application|GuguDog Dev)' \
-    | head -1 | awk '{print $2}')
+    | head -1 | awk '{print $2}' || true)      # 沒有簽章身分時 grep 會失敗，不能讓腳本就此中斷
 fi
 if [ -n "$SIGN_ID" ]; then
   echo "▶︎ codesign 簽章（$SIGN_ID）…"
@@ -33,8 +33,8 @@ if [ -n "$SIGN_ID" ]; then
     && echo "   已簽章：權限跨重建會記住（同一身分簽的就不會再被當成新 App）。" \
     || echo "   ⚠️ 簽章失敗（可能 Keychain 需按『總是允許』）。請在自己的終端機跑一次本腳本授權金鑰。"
 else
-  echo "⚠️ 找不到可用簽章身分 → 這份未簽章，macOS 每次重建都會把它當新 App、重新要權限。"
-  echo "   有 Apple Development 身分會自動採用；或用 Keychain 建立自簽 Code Signing 憑證（名稱 GuguDog Dev）。"
+  codesign --force --sign - "$APP" 2> /dev/null                 # 本機簽章：不用憑證也能在自己的 Mac 開啟
+  echo "ℹ️ 沒有開發者簽章，改用本機簽章，可以正常使用。之後重新打包，macOS 可能會再問一次權限。"
 fi
 
 echo "✅ 已建立 $PWD/$APP"
