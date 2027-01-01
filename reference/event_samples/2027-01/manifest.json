@@ -3,11 +3,23 @@
   "note": "活動菇外觀樣本；重新校準 detect.py 色域/尺寸用。",
   "samples": [
     {
+      "file": "giant_free.png",
+      "people": "0 人（沒人打）",
+      "size": "巨大",
+      "slot": "giant_free"
+    },
+    {
+      "file": "normal_free.png",
+      "people": "0 人（沒人打）",
+      "size": "一般",
+      "slot": "normal_free"
+    },
+    {
       "file": "normal_attacked.png",
       "people": "5 人（免券位已滿）",
       "size": "一般",
       "slot": "normal_attacked"
     }
   ],
-  "updated": "2027-01-01T06:53:38Z"
+  "updated": "2027-01-01T15:18:09Z"
 }

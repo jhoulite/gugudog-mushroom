@@ -12,6 +12,9 @@
   },
   "2026-12": {
    "profile": "profiles/2026-12.json"
+  },
+  "2027-01": {
+   "profile": "profiles/2027-01.json"
   }
  },
  "cases": [
@@ -496,6 +499,189 @@
     }
    ],
    "note": "沒參與校準，但和 dec_01、dec_04 同一地區，有重複的菇。(762,924) 壓在道路上。另有普通黃菇、灰菇、冰晶造型菇"
+  },
+  {
+   "id": "jan_01",
+   "image": "images/jan_01.webp",
+   "event": "2027-01",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 558,
+     "y": 1082,
+     "size": "giant",
+     "people": 0
+    },
+    {
+     "x": 584,
+     "y": 650,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [],
+   "note": "使用者回報漏掉的畫面。沒參與校準"
+  },
+  {
+   "id": "jan_02",
+   "image": "images/jan_02.webp",
+   "event": "2027-01",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 545,
+     "y": 533,
+     "size": "normal",
+     "people": 5
+    },
+    {
+     "x": 833,
+     "y": 815,
+     "size": "normal",
+     "people": 5
+    },
+    {
+     "x": 380,
+     "y": 1333,
+     "size": "normal",
+     "people": 5
+    }
+   ],
+   "ignore": [
+    {
+     "x": 1028,
+     "y": 350,
+     "why": "右緣裁切，人數看不到"
+    }
+   ],
+   "note": "沒參與校準，但修演算法時看過。另有普通藍、黃、灰菇和同色的黃花"
+  },
+  {
+   "id": "jan_03",
+   "image": "images/jan_03.webp",
+   "event": "2027-01",
+   "origin": "calibration",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 205,
+     "y": 325,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 398,
+     "y": 945,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 1005,
+     "y": 822,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 800,
+     "y": 1575,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [
+    {
+     "x": 1060,
+     "y": 350,
+     "why": "右緣裁切"
+    },
+    {
+     "x": 1070,
+     "y": 735,
+     "why": "右緣裁切"
+    },
+    {
+     "x": 250,
+     "y": 1315,
+     "why": "圓點被粉紅菇擋住，無法判斷"
+    }
+   ],
+   "note": "左下的藍綠色是普通菇；中央偏上的橘菇是 12 月活動菇(1人)"
+  },
+  {
+   "id": "jan_04",
+   "image": "images/jan_04.webp",
+   "event": "2027-01",
+   "origin": "calibration",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 575,
+     "y": 1150,
+     "size": "giant",
+     "people": 0
+    },
+    {
+     "x": 340,
+     "y": 1147,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 303,
+     "y": 1613,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 42,
+     "y": 717,
+     "size": "normal",
+     "people": 0
+    },
+    {
+     "x": 275,
+     "y": 1740,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [],
+   "note": "手機截圖。最下面那顆的圓點被上方菇的影子蓋到。另有普通紅、藍、白菇"
+  },
+  {
+   "id": "jan_05",
+   "image": "images/jan_05.webp",
+   "event": "2027-01",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [],
+   "ignore": [],
+   "note": "只有一顆普通紅菇"
+  },
+  {
+   "id": "jan_06",
+   "image": "images/jan_06.webp",
+   "event": "2027-01",
+   "origin": "field",
+   "view": "map",
+   "mushrooms": [
+    {
+     "x": 312,
+     "y": 1458,
+     "size": "giant",
+     "people": 0
+    },
+    {
+     "x": 355,
+     "y": 1030,
+     "size": "normal",
+     "people": 0
+    }
+   ],
+   "ignore": [],
+   "note": "和 jan_01 同一區、同兩顆菇，改定位後實掃。最上面是普通紅菇"
   }
  ]
 }

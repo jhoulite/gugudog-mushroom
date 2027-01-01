@@ -74,6 +74,13 @@ enum CalibrateEngine {
 
     private static func summarize(_ o: [String: Any]) -> String {
         guard (o["ok"] as? Bool) == true else {
+            switch o["error"] as? String {
+            case "same_image":
+                return "「巨大」和「一般」是同一張截圖 → 請各放一張，並讓要學的那顆菇最靠近畫面中央"
+            case "size_unclear":
+                return "分不出巨大和一般的大小 → 確認兩張都是「沒人打」，而且要學的那顆菇最靠近畫面中央"
+            default: break
+            }
             return "找不到中央紅點/帽子 → 確認樣本是『沒人打（實心紅點）、菇在畫面中央、標準鳥瞰』"
         }
         var parts = ["已學會這個月的菇"]
@@ -163,8 +170,8 @@ final class EventSampleStore: ObservableObject {
             let dst = monthDir.appendingPathComponent("\(slot.id).\(ext)")
             try? fm.removeItem(at: dst)
             try fm.copyItem(at: src, to: dst)
+            refresh()                 // 先更新清單再寫，不然剛加入的這張不會被記錄
             writeManifest()
-            refresh()
             return true
         } catch {
             return false
@@ -173,8 +180,8 @@ final class EventSampleStore: ObservableObject {
 
     func remove(_ slot: EventSampleSlot) {
         if let u = files[slot.id] { try? FileManager.default.removeItem(at: u) }
-        writeManifest()
         refresh()
+        writeManifest()
     }
 
     func thumbnail(for slot: EventSampleSlot) -> NSImage? {

@@ -151,5 +151,63 @@
   "failures": [
    "dec_02: 人數錯，應為 8，偵測為 None @(978,1158)"
   ]
+ },
+ "2027-01/calibration": {
+  "images": 2,
+  "labelled_mushrooms": 9,
+  "tp": 8,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1.0,
+  "recall": 0.889,
+  "view_accuracy": 1.0,
+  "size_accuracy": 1.0,
+  "people_accuracy": 1.0,
+  "decisions": {
+   "noone": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0
+   },
+   "free2": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0
+   }
+  },
+  "failures": [
+   "jan_04: 漏抓 normal 人數0 @(275,1740)"
+  ]
+ },
+ "2027-01/field": {
+  "images": 4,
+  "labelled_mushrooms": 7,
+  "tp": 7,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "view_accuracy": 1.0,
+  "size_accuracy": 1.0,
+  "people_accuracy": 0.857,
+  "decisions": {
+   "noone": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 1
+   },
+   "free2": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 1
+   }
+  },
+  "failures": [
+   "jan_02: 人數錯，應為 5，偵測為 None @(833,815)"
+  ]
  }
 }

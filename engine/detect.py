@@ -343,6 +343,18 @@ def _band_mask(hsv,b):
     m=_hue_mask(hsv,b["h"][0],b["h"][1],b["s"][0],b["v_min"])
     return (m>0)&(hsv[:,:,1]<=b["s"][1])
 
+def rim_masks(img,hsv,spec):
+    """回 (帽緣, 帽心) 遮罩。near_core 有值時，帽緣只留帽心附近的像素（排除旁邊同色的花），
+    帽心則去掉同樣是紅色的圓點徽章。"""
+    rim,core=_band_mask(hsv,spec["rim"]),_band_mask(hsv,spec["core"])
+    if spec.get("near_core"):
+        badge=cv2.inRange(img,(83,83,245),(103,103,255))          # 徽章是單一顏色 (93,93,255)
+        badge=cv2.morphologyEx(badge,cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
+        core=core&(cv2.dilate(badge,np.ones((7,7),np.uint8))==0)
+        solid=cv2.morphologyEx(core.astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
+        rim=rim&(cv2.dilate(solid,np.ones((2*spec["near_core"]+1,)*2,np.uint8))>0)
+    return rim,core
+
 def rim_measure(rim,core,x,y,r,half,depth):
     """量紅點下方窗格內的帽緣/帽心。回 (帽緣像素, 帽心像素, 左延伸, 右延伸, 左半帽緣, 右半帽緣)。"""
     H,W=rim.shape; y0,y1=min(H,y+r),min(H,y+r+depth); x0,x1=max(0,x-half),min(W,x+half+1)
@@ -367,10 +379,15 @@ def _bubble_in(img,hsv,x0,y0,x1,y1):
     H,W=hsv.shape[:2]; x0,y0,x1,y1=max(0,x0),max(0,y0),min(W,x1),min(H,y1)
     return _bubble_scan(hsv[y0:y1,x0:x1],x0,y0) if x1>x0 and y1>y0 else None
 
+def _bubble_of_badge(img,hsv,x,y,r):
+    """紅點右邊的人數泡泡。位置要緊貼紅點、高度對齊，才不會把地圖文字或玩家圖示的綠圈當成泡泡。"""
+    b=_bubble_in(img,hsv,x+r,y-30,x+r+120,y+30)
+    return b if b is not None and b[0]-x<=45 and abs(b[1]+b[3]/2-y)<=16 else None
+
 def analyze_rim(img,hsv):
     """帽緣模式的偵測。回和 analyze 相同格式的菇清單。"""
     n,g=RIM["normal"],RIM["giant"]
-    rim,core=_band_mask(hsv,RIM["rim"]),_band_mask(hsv,RIM["core"])
+    rim,core=rim_masks(img,hsv,RIM)
     mid=lambda k:(n[k]*g[k])**0.5
     mush=[]; taken=[]
     # 1) 實心紅點：量正下方的帽緣。左右兩側都要有，才不會把旁邊那顆的帽緣算到普通菇頭上。
@@ -381,7 +398,7 @@ def analyze_rim(img,hsv):
         t=g if giant else n
         if R<0.4*t["rim"] or C<0.4*t["core"] or min(hl,hr)<0.15*t["rim"]: continue
         taken.append((x-t["half"],y,x+t["half"],y+r+t["depth"]))
-        bub=_bubble_in(img,hsv,x+r,y-30,x+r+120,y+30); pw=people_white(img,x,y,r)
+        bub=_bubble_of_badge(img,hsv,x,y,r); pw=people_white(img,x,y,r)
         N=read_bubble_number(img,bub) if bub is not None else None
         att=bub is not None or pw>=BUBBLE_WHITE
         mush.append(_mushroom("giant" if giant else "normal",att,N if att else 0,
@@ -394,7 +411,9 @@ def analyze_rim(img,hsv):
         if any(a<=cx<=c and b<=cy<=d for a,b,c,d in taken): continue
         bub=_bubble_in(img,hsv,cx-60,y-100,cx+140,y-15)
         if bub is None: continue
-        N=read_bubble_number(img,bub)
+        bx,by,bw,bh=(int(v) for v in bub)                       # 搜尋範圍可能切到泡泡下緣，數字會讀不出來 → 取完整的泡泡
+        full=_bubble_in(img,hsv,bx-8,by-8,bx+bw+12,by+bh+12)
+        N=read_bubble_number(img,bub if full is None else full)
         mush.append(_mushroom("giant" if w>=mid("top_w") else "normal",True,N,
                               None if N is None else max(0,FREE_SLOTS-N),0,R,cx,cy,h//2))
     return mush

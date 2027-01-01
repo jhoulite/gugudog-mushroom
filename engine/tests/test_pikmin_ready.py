@@ -147,6 +147,12 @@ class Flow(unittest.TestCase):
         r = PR.run(d, True, lambda t: None)
         self.assertTrue(d.store_opened); self.assertFalse(r["ready"]); self.assertEqual(d.touches, [])
 
+    def test_pikmin_that_never_opens_says_so(self):
+        d = FakeDevice(app="home", lost_opens=999)
+        r = PR.run(d, True, lambda t: None)
+        self.assertEqual(r["items"][2], {"id": "pikmin", "state": "problem", "text": "皮克敏打不開"})
+        self.assertIn("圖示", r["hint"]); self.assertLess(d.t, 45); self.assertEqual(d.touches, [])
+
     def test_phone_that_never_answers_gives_up(self):
         r, s = self.run_it(FakeDevice(answers=False))
         self.assertEqual((s["phone"], s["pikmin"]), ("problem", "skipped"))
@@ -186,6 +192,10 @@ class RealDevice(unittest.TestCase):
         d = self.device({"devices": "emulator-5554\tdevice\n", "avd name": "Medium_Phone\r\nOK\r\n",
                          "boot_completed": "1\n"})
         self.assertFalse(d.connect()); self.assertIsNone(d.dev)
+
+    def test_opens_pikmin_without_monkey(self):
+        d = self.device({}); d.dev = "emulator-5554"; d.open_pikmin()
+        self.assertIn("am start -n", d.sent[-1][-1]); self.assertNotIn("monkey", d.sent[-1][-1])
 
     def test_pinch_scales_and_reports_failure(self):
         d = self.device({"Pinch": "OK\n"}); d.dev = "emulator-5554"; d._size = (1080, 1920); d.pinch()

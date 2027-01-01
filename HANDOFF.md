@@ -43,7 +43,7 @@
 | 「歷史掃到菇」頁面 UI | ✅ **已做（2026-10-10）：`HistoryView.swift`，瀏覽/複選/刪除/存成座標表全具備；見 `docs/RESULTS_LIBRARY.md` 第 6 節** |
 | 結果清單「前往」鈕（點座標→ADB 位移） | ✅ **已做（2026-10-10）：每列座標旁「前往」鈕，跑 `loc_move.sh`（失敗自動 `loc_setup` 重試），實機驗證位置真的變了** |
 | **結果清單「全部清除」(→垃圾桶，關閉刪) + 座標複製鈕** | ✅ **已做（2026-10-10）** |
-| **每月活動菇校準 + 圖鑑** | ✅ **10、11、12 月已收錄；使用中：12 月奇異蘑菇（帽緣模式）** |
+| **每月活動菇校準 + 圖鑑** | ✅ **10、11、12、1 月已收錄；使用中：1 月華麗蘑菇（帽緣模式）** |
 | **啟動檢查 + 掃描途中的畫面判斷** | ✅ **已做（2026-12-26）；見 `docs/STARTUP_CHECK.md`** |
 | **偵測評估集、MCP server** | ✅ **已做（2026-12-26）；見 `eval/README.md`、`mcp_server/README.md`** |
 | 遊戲彈窗自動關閉 | ❌ 沒做，只提醒並保留座標 |
@@ -117,13 +117,18 @@
 - 原因：BlueStacks 更新後，皮克敏走完 logo 就黑畫面（換三個版本都裝過），已移除。同一版皮克敏（159.5）在 Android Studio 模擬器上正常。
 - 虛擬手機 `GuguDog_Pixel2`：Pixel 2、Android 13、Google Play 版，用根目錄的 `setup.sh` 建立（一次裝好全部，設定在 `engine/avd_config.ini`）。**虛擬手機的磁碟檔有使用者的登入資料，不能進 repo**（`.gitignore` 已擋）。設定與原因見 `docs/STARTUP_CHECK.md`。
 - 所有腳本改由 `engine/device.sh` 找虛擬手機；縮放改用 `engine/pinch/`；指北針改成自動找位置。環境變數 `BS_ADB`、`BS_ADB_DEV` 改名為 `PIKMIN_ADB`、`PIKMIN_ADB_DEV`。
-- ⚠️ **1 月活動菇「華麗蘑菇」還沒校準**：紅帽、金色圓點、金色帽緣（名稱由使用者確認）。已有樣本 `reference/event_samples/2027-01/normal_attacked.png`（東京水天宮前，3 顆完整的一般菇，都是 5 人）；還缺必要的「巨大・沒人打」和「一般・沒人打」。使用中的設定仍是 12 月，掃不到 1 月的菇。
-- ⚠️ 已知漏抓：紅點被上方另一顆菇蓋住一角時，不會認成可打的菇（座標仍會保留）。和換模擬器無關，還沒修。
+- **1 月活動菇「華麗蘑菇」已校準、使用中**（2027-01-01 23:14 套用，設定收在 `engine/event_profiles/01.json`）。
+  - 校準新增「紅帽」學法（`calibrate.py` 的 `learn_red_cap`）：帽子主要是紅色時自動啟用。華麗蘑菇的紅偏粉（色相 −6～1），普通紅菇和火焰菇偏橘（2 以上），靠這個分開；金色帽緣只算紅帽旁邊的，避免把黃花算進去。
+  - 「巨大」和「一般」放同一張截圖會被拒絕（每張只學最靠近中央的那顆）。
+  - 人數泡泡要緊貼紅點才算，避免把地圖文字、玩家圖示的綠圈當成「有人打」。
+  - 實測：使用者掃過、當時 0 個符合的 4 個點，重掃找到 2 個（含巨菇），其餘 2 點確實沒有。
+- **開啟皮克敏卡住**已修：原本用 `monkey`，在沒有實體按鍵的虛擬手機上每次都失敗，改用 `am start`。從完全關機到準備完成實測 45 秒。
+- ⚠️ 已知漏抓：紅點被上方另一顆菇（或它的影子）蓋住時，不會認成可打的菇（座標仍會保留）。和換模擬器無關，還沒修。
 
 **2026-12-26 新增（啟動檢查 + App 圖示）**：
 - App 啟動時檢查模擬器安裝 → 虛擬手機 → 皮克敏畫面，並把地圖調成縮到最小、置中、朝北；視窗最上方有狀態列。設計與實測事實見 `docs/STARTUP_CHECK.md`。
 - 程式：`engine/screen_state.py`（看截圖判斷畫面）、`engine/pikmin_ready.py [--open]`（流程，可單獨執行）、App 的 `StartupCheck.swift`／`AppState+StartupCheck.swift`／`StartupCheckBar.swift`。
-- 測試：`cd engine && venv/bin/python -m unittest discover -s tests`（33 項，不需要模擬器）。
+- 測試：`cd engine && venv/bin/python -m unittest discover -s tests`（37 項，不需要模擬器）。
 - 檢查中按下掃描／剪枝／前往會排隊，等檢查結束才開始；從終端機跑的掃描也會被偵測到，不會去動畫面。
 - ⚠️ 遊戲改版換按鈕圖案時會認不出畫面 → 重截 `engine/ui_templates/` 的四張小圖即可。
 - ⚠️ 尚未實機驗證：沒安裝 BlueStacks、ADB 關閉、真正的夜間地圖（遊戲日夜看裝置時鐘，不看地點）。
@@ -503,7 +508,7 @@ macApp_guguDog_findMushroom/
 │   ├── loc_move.sh     ← ★★設定位（ADB cmd location，~14s/點）
 │   ├── screen_state.py ← ★看截圖判斷畫面（首頁/步行/地圖/其他、有沒有置中）；樣板在 ui_templates/
 │   ├── pikmin_ready.py ← ★啟動檢查；--fix-map 供掃描/剪枝途中把畫面調回地圖
-│   ├── tests/          ← 啟動檢查與畫面判斷的測試（33 項，不需要模擬器）
+│   ├── tests/          ← 啟動檢查與畫面判斷的測試（37 項，不需要模擬器）
 │   ├── scan_coords.sh / scan_filter.py    ← ★完整巡座標迴圈 / 單張篩選（--slot noone/free2/any）
 │   ├── prune_coords.sh / prune_filter.py  ← ★座標表剪枝 / 單張判定（寫 .partial，完成才 mv）
 │   ├── land_filter.py  ← 排除海上（純標準庫；資料在 reference/geo/）

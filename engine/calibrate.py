@@ -125,9 +125,36 @@ def learn_rim(imgs, dots):
     while lo > 0 and good[lo-1]: lo -= 1
     while hi < 179 and good[hi+1]: hi += 1
     core = {"h": [lo, hi], "s": [110, 255], "v_min": 200}
-    out = {"rim": rim, "core": core}
+    return measure_sizes(imgs, hsvs, dots, {"rim": rim, "core": core})
+
+def is_red_cap(imgs, dots):
+    """帽子主要是紅色（例如 1 月華麗蘑菇）。紅色和圓點同色，一般的學色步驟會把它排除，所以要另外處理。"""
+    k = "giant_free" if "giant_free" in dots else next(iter(dots))
+    x, y, r = dots[k]
+    b = cv2.cvtColor(imgs[k], cv2.COLOR_BGR2HSV)[y+r+8:y+r+70, max(0, x-55):x+55].reshape(-1, 3)
+    H, S, V = b.astype(int).T
+    red = ((H <= 9) | (H >= 174)) & (S >= 125) & (V >= 205)
+    return red.sum() >= 0.45*max(1, (~((H >= 35) & (H <= 125))).sum())
+
+def learn_red_cap(imgs, dots):
+    """紅帽＋亮金色帽緣。普通紅菇、火焰菇也是紅帽，差在它們的紅偏橘，所以色相範圍要窄、從樣本學。"""
+    if not {"giant_free", "normal_free"} <= set(dots): return None
+    hsvs = {k: cv2.cvtColor(imgs[k], cv2.COLOR_BGR2HSV) for k in dots}
+    x, y, r = dots["giant_free"]
+    H, S, V = hsvs["giant_free"][y+r+8:y+r+70, max(0, x-55):x+55].reshape(-1, 3).astype(int).T
+    trim = (H >= 10) & (H <= 34) & (S >= 110) & (V >= 235)
+    red = ((H <= 9) | (H >= 170)) & (S >= 125) & (V >= 205)
+    if trim.sum() < 300 or red.sum() < 300: return None
+    gold = int(np.bincount(H[trim], minlength=180).argmax())
+    cap = int(np.bincount((H[red]+90) % 180, minlength=180).argmax()) - 90      # 紅色橫跨 0，先平移再找峰值
+    return measure_sizes(imgs, hsvs, dots, {
+        "rim": {"h": [max(10, gold-6), min(34, gold+8)], "s": [110, 205], "v_min": 235},
+        "core": {"h": [(cap-4) % 180, (cap+4) % 180], "s": [125, 215], "v_min": 205}, "near_core": 14})
+
+def measure_sizes(imgs, hsvs, dots, out):
+    """用學到的帽緣、帽心顏色量巨大和一般的大小。分不開就回 None。"""
     for k, name, half, depth in (("giant_free", "giant", 140, 190), ("normal_free", "normal", 140, 190)):
-        rm, cm = detect._band_mask(hsvs[k], rim), detect._band_mask(hsvs[k], core)
+        rm, cm = detect.rim_masks(imgs[k], hsvs[k], out)
         x, y, r = dots[k]
         _, _, L, R, _, _ = detect.rim_measure(rm, cm, x, y, r, half, depth)
         h = min(L, R)                      # 取較短的一側：另一側可能連到隔壁的菇
@@ -174,6 +201,12 @@ def main():
         log("用法: calibrate.py <月份樣本資料夾> [--out profile.json]"); print("RESULT " + json.dumps({"ok": False, "error": "no_dir"})); return 2
     month_dir = args[0]
     month = os.path.basename(os.path.normpath(month_dir))
+
+    pair = [find_slot_file(month_dir, s) for s in SLOT_FREE]
+    if all(pair) and open(pair[0], "rb").read() == open(pair[1], "rb").read():
+        # 每張只學最靠近中央的那顆，同一張會把同一顆當成兩種大小
+        log("❌ 『巨大』和『一般』是同一張截圖")
+        print("RESULT " + json.dumps({"ok": False, "error": "same_image"})); return 1
 
     samples, imgs, dots = {}, {}, {}
     for slot in SLOT_FREE:
@@ -292,11 +325,15 @@ def main():
         prof["red_crown_min"] = max(200, int(round(gc * 0.7)))  # 只有 giant 樣本→保守取 0.7×
 
     # 沒有鮮明鑲邊時，改試淡色帽緣；學得到就啟用帽緣模式（detect.analyze_rim），上面的面積門檻不再使用。
-    if "accent_hsv" not in prof:
-        rim = learn_rim(imgs, dots)
-        if rim:
-            prof["rim"] = rim
-            log(f"   帽緣模式啟用：{json.dumps(rim)}")
+    # 紅帽的菇只能用帽緣模式（面積門檻會把普通黃菇、藍菇也算進來），學不到就不要寫出不可靠的設定。
+    red_cap = is_red_cap(imgs, dots)
+    rim = learn_red_cap(imgs, dots) if red_cap else None if "accent_hsv" in prof else learn_rim(imgs, dots)
+    if rim:
+        prof["rim"] = rim
+        log(f"   帽緣模式啟用：{json.dumps(rim)}")
+    elif red_cap:
+        log("❌ 紅帽的活動菇需要『巨大』和『一般』各一張，而且大小要分得出來")
+        print("RESULT " + json.dumps({"ok": False, "error": "size_unclear"})); return 1
 
     min_area = prof.get("min_cap_area", 2000)
     val = {}

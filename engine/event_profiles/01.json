@@ -1,0 +1,82 @@
+{
+  "accent_hsv": {
+    "h": [
+      176,
+      24
+    ],
+    "s_min": 55,
+    "v_min": 70
+  },
+  "accent_min_ratio": 0.142,
+  "cap_hsv": {
+    "h": [
+      12,
+      34
+    ],
+    "s_min": 45,
+    "v_min": 181
+  },
+  "hue_peak": 23,
+  "learned_crown": {
+    "giant_free": 2052
+  },
+  "learned_from": {
+    "giant_free": 5112
+  },
+  "learned_full": {
+    "giant_free": 21330
+  },
+  "min_cap_area": 1534,
+  "min_full_area": 6399,
+  "month": "2027-01",
+  "note": "由 calibrate.py 從活動菇樣本自動學習；偵測帽色/尺寸用。",
+  "red_crown_min": 1436,
+  "rim": {
+    "core": {
+      "h": [
+        173,
+        1
+      ],
+      "s": [
+        125,
+        215
+      ],
+      "v_min": 205
+    },
+    "giant": {
+      "core": 5832,
+      "depth": 174,
+      "half": 115,
+      "rim": 3593,
+      "top_core": 5235,
+      "top_rim": 3191,
+      "top_w": 231
+    },
+    "near_core": 14,
+    "normal": {
+      "core": 1885,
+      "depth": 91,
+      "half": 66,
+      "rim": 1133,
+      "top_core": 1885,
+      "top_rim": 1134,
+      "top_w": 134
+    },
+    "rim": {
+      "h": [
+        17,
+        31
+      ],
+      "s": [
+        110,
+        205
+      ],
+      "v_min": 235
+    }
+  },
+  "updated": "2027-01-01T23:14:03",
+  "validation_detected": {
+    "giant_free": 7,
+    "normal_free": 9
+  }
+}

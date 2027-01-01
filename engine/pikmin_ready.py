@@ -36,6 +36,7 @@ MAX_PINCH = 4
 HINT_INSTALL = "請先安裝 Android Studio，再按「重新檢查」。"
 HINT_CREATE = "請在終端機執行專案裡的 setup.sh 建立虛擬手機，再按「重新檢查」。"
 HINT_GET = "請在虛擬手機的 Play 商店登入 Google、安裝 Pikmin Bloom，再登入遊戲並允許定位。完成後按「重新檢查」。"
+HINT_TAP = "請在虛擬手機裡點一下皮克敏的圖示，打開後再按「重新檢查」。"
 HINT_POPUP = "可能有通知或彈窗擋住。請先關掉，回到首頁或地圖，再按「重新檢查」。"
 HINT_LOST = "請確認虛擬手機還開著，再按「重新檢查」。"
 
@@ -116,7 +117,9 @@ class Device:
         self._shell(f"am start -a android.intent.action.VIEW -d 'market://details?id={PIKMIN}'")
 
     def open_pikmin(self):
-        self._shell(f"monkey -p {PIKMIN} -c android.intent.category.LAUNCHER 1")
+        # 不能用 monkey：這台虛擬手機沒有實體按鍵，monkey 會直接失敗
+        self._shell(f'am start -n "$(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER '
+                    f'{PIKMIN} | tail -1)"')
 
     def screenshot(self):
         data = self._run(["-s", self.dev or "not-running", "exec-out", "screencap", "-p"], 15, binary=True)
@@ -274,9 +277,12 @@ def run(dev, open_apps, say):
             end = dev.now() + 30
             dev.open_pikmin()
             while dev.foreground() != PIKMIN and dev.now() < end:
-                dev.sleep(3)                                  # 虛擬手機剛開好時，開啟指令可能會被吃掉
+                dev.sleep(3)
                 if dev.foreground() != PIKMIN:
                     dev.open_pikmin()
+            if dev.foreground() != PIKMIN:
+                items["pikmin"] = "problem", "皮克敏打不開"
+                return result(HINT_TAP, "再試一次")
             load_timeout = 90
         state, text, hint = prepare_map(dev, say, load_timeout)
         items["pikmin"] = state, text
