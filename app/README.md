@@ -1,6 +1,6 @@
 # app/ — 咕咕狗撿菇（GuguDogMushroom）SwiftUI Mac App
 
-選範圍（地圖框選，或日本／台灣／德國／澳洲的地區清單）→ 自動在 BlueStacks 的皮克敏裡逐點掃描 → 列出可以打的當月活動菇。也能分析現有截圖。
+選範圍（地圖框選，或日本／台灣／德國／澳洲的地區清單）→ 自動在虛擬手機的皮克敏裡逐點掃描 → 列出可以打的當月活動菇。也能分析現有截圖。
 底層沿用 `engine/`（ADB + OpenCV + Vision）。詳見專案根目錄 `HANDOFF.md`、`SPEC.md`；畫面組成見 `UI_STRUCTURE.md`。
 
 ## 需求
@@ -49,7 +49,7 @@ swift build && swift run    # 或 open Package.swift 用 Xcode 開
 - **標題 15pt**（2026-10-10 使用者指定）：各種標題統一 15pt semibold — 頁面/視窗標題（原 `.headline`）與所有 `GroupBox` 區塊標題。GroupBox 改用 `GroupBox(label: Text("…").font(.system(size: 15, weight: .semibold))) { … }`（外框由 `SketchGroupBoxStyle` 統一畫）；新增 GroupBox 請沿用此寫法，別用 `GroupBox("字串")`。
 
 ## 目前功能
-- **啟動檢查**（`StartupCheckBar.swift`）：打開 App 就確認 BlueStacks、ADB，並把皮克敏地圖調成縮到最小、置中、朝北。視窗最上方顯示結果，有「重新檢查」和「開啟 BlueStacks 和皮克敏」鈕。見 `../docs/STARTUP_CHECK.md`。
+- **啟動檢查**（`StartupCheckBar.swift`）：打開 App 就確認模擬器、虛擬手機，並把皮克敏地圖調成縮到最小、置中、朝北。視窗最上方顯示結果，有「重新檢查」和「開啟 虛擬手機 和皮克敏」鈕。見 `../docs/STARTUP_CHECK.md`。
 - **截圖資料夾**：選資料夾、在 Finder 開啟。
 - **尺寸篩選**：巨大 / 一般（可複選）。
 - **空位篩選**：沒人打(N=0) / ≥2空位(N≤3) / 全部。
@@ -57,7 +57,7 @@ swift build && swift run    # 或 open Package.swift 用 Xcode 開
 - **掃描現有截圖**：跑 `detect.py --json`，解析後顯示結果（符合的複製進 App 結果庫、原圖搬進 `processed/`）。
 - **自動監控**：資料夾有新截圖 → 1.5s 防抖後自動掃；掃過的原圖搬進 `processed/` 子夾（避免重複掃到舊截圖），符合的累積進清單。
 - **結果清單**：縮圖（點開檔）、座標＋複製鈕＋**「前往」鈕**、尺寸徽章、空位狀態。標題尾端「全部清除」鈕把清單內截圖移到結果庫垃圾桶（`~/Pictures/咕咕狗撿菇/.trash/`，App 關閉時刪除、下次啟動清殘留）並清空清單；不碰 `history.json`。標題列「🕐 歷史」鈕開啟**歷史掃到菇頁面**（見下）。
-  - **「前往」鈕**：點了把該列座標透過 ADB 傳到 BlueStacks、移動定位（底層 `engine/loc_move.sh`，約 12 秒；若測試供應器被收回會自動 `loc_setup` 重建重試）。進行中顯示 spinner，巡座標掃描/剪枝進行中時停用。需 ADB、BlueStacks+Pikmin 開著。邏輯在 `AppState+GoTo.swift`。
+  - **「前往」鈕**：點了把該列座標透過 ADB 傳到虛擬手機、移動定位（底層 `engine/loc_move.sh`，約 12 秒；若測試供應器被收回會自動 `loc_setup` 重建重試）。進行中顯示 spinner，巡座標掃描/剪枝進行中時停用。需 ADB、虛擬手機+Pikmin 開著。邏輯在 `AppState+GoTo.swift`。
 - **歷史掃到菇頁面**（`HistoryView.swift`，sheet）：瀏覽 `history.json` 累積的所有符合紀錄（縮圖/座標+複製+**前往**/尺寸/空位/來源·模式·時間）、複選（含全選）→「刪除選取」「全部清除」（二次確認、連圖片刪）或「存成新座標表／加進現有座標表」。每列座標旁也有「前往」鈕（同結果清單）。資料層早已備好（見 `../docs/RESULTS_LIBRARY.md`）。
 - **選範圍（三層分類，可多選）**：國家(日本/台灣/德國/澳洲/測試) → 大地區(北海道、臺北市、Brisbane…) → 小地區。內建 3,365 個（含 2 個測試子集），從 `reference/grids/` 動態載入；有剪枝版就優先採用並標「已精簡」綠勾；搜尋框旁「↻」可重掃刷新。國家或城市旁顯示當地時間。
   - 勾大地區＝勾它底下全部；底部顯示「已選 N 區 · M 點」，掃描時依清單順序串接並去除重複。邏輯在 `AppState+Selection.swift`。
@@ -74,7 +74,7 @@ swift build && swift run    # 或 open Package.swift 用 Xcode 開
 - 底層跑 `../engine/scan_coords.sh`：每點 loc_move（ADB 設位置）→ ADB 截圖 → 確認畫面是置中的地圖 → 辨識 → 符合**即時出現在右側清單**；完全沒菇的點會自動刪(不寫入 kept_coords.txt)。
 - 進度/停止、刪點數都在 UI 顯示。符合截圖 + `kept_coords.txt` 存到 **App 結果庫** `~/Pictures/咕咕狗撿菇/scan_<region>_<時間>/`（不再寫進使用者的截圖資料夾；見 `../docs/RESULTS_LIBRARY.md`）。
 - **畫面不對時**：步行、首頁、沒置中會自動調回地圖再掃；有彈窗時不亂點，該座標保留並在最後提醒。
-- **前置**：BlueStacks + Pikmin 開著、ADB 已開；地圖由啟動檢查調好，不用手動切。細節見 `../PHASE2.md`、`../docs/STARTUP_CHECK.md`。
+- **前置**：虛擬手機 + Pikmin 開著；地圖由啟動檢查調好，不用手動切。細節見 `../PHASE2.md`、`../docs/STARTUP_CHECK.md`。
 
 ## 尚未做（階段 2+）
 - 遊戲彈窗自動關閉（目前只提醒，不點）。
@@ -134,4 +134,4 @@ app/
 - `mushrooms`：所有當月活動菇（與尺寸篩選無關，App 端自己過濾）。座標和面積以圖寬 1080 計。
 - `attacked`：有沒有人打。`people`：人數 N；`free`：空位（5 − N）。有人打但數字讀不出時，兩者都是 `null`。
 - `people_white`：泡泡內白字量（內部判據）。`badges`：畫面上紅色徽章數。
-- `--json` 只分析、不複製檔案、不操作 BlueStacks/Surroga（與舊 `.command` 流程互不影響）。
+- `--json` 只分析、不複製檔案、不操作虛擬手機/Surroga（與舊 `.command` 流程互不影響）。

@@ -1,16 +1,16 @@
 import Foundation
 
-// MARK: - 「前往」：把一個座標透過 ADB 傳到 BlueStacks，達成位移
+// MARK: - 「前往」：把一個座標透過 ADB 傳到虛擬手機，達成位移
 //
 // 給「掃描結果」清單每列的「前往」鈕用。底層就是巡座標掃描在用的 engine/loc_move.sh
 // （ADB cmd location 測試供應器，不用飛粒菇），純等待版約 14 秒：設 fused/gps/network 位置 →
 // 驗證蓋過真 GPS → 留在 Pikmin 內等它自己輪詢更新定位+recenter（不回桌面、不切背景、不搶 macOS 焦點）。
 // 收斂需 ≥9s，故 loc_move 等待下限 10s（細節見 PHASE2.md「1.5 快速定位」）。
-// 前置同巡座標掃描：BlueStacks+Pikmin 開著、ADB 可連。BlueStacks 偶爾會「收回」測試供應器，
+// 前置同巡座標掃描：虛擬手機+Pikmin 開著。虛擬手機重開後沒有測試供應器，
 // 此時 loc_move 會回 FAIL → 自動跑一次 loc_setup.sh 重建供應器再重試（同 scan_coords 的前置）。
 extension AppState {
 
-    /// 把座標字串（"lat, lon"）傳到 BlueStacks。非阻塞：背景跑 loc_move.sh，完成後回報。
+    /// 把座標字串（"lat, lon"）傳到虛擬手機。非阻塞：背景跑 loc_move.sh，完成後回報。
     func goTo(_ coord: String) {
         guard !isTeleporting else { return }
         if deferUntilStartupCheckDone("前往 \(coord)", { [weak self] in self?.goTo(coord) }) { return }
@@ -56,7 +56,7 @@ extension AppState {
             func ok(_ r: (status: Int32, output: String)) -> Bool { r.status == 0 && r.output.contains("OK") }
 
             var r = run(move.path, [lat, lon])
-            // fused 供應器被 BlueStacks 收回 → loc_setup 重建後重試一次
+            // 沒有 fused 供應器（例如虛擬手機剛重開） → loc_setup 重建後重試一次
             if !ok(r), FileManager.default.fileExists(atPath: setup.path) {
                 await MainActor.run { self.log("↻ 定位供應器未就緒，重建（loc_setup）後重試…") }
                 _ = run(setup.path, [])

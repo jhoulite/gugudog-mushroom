@@ -12,18 +12,17 @@
 #
 # 定位方式：用 ADB 的 cmd location 測試供應器（loc_move.sh，純等待版，不回桌面不切背景），約 14s/點。
 # 前置（重要）：
-#   - BlueStacks + Pikmin Bloom 開著，地圖縮到最小、置中（可先跑 `pikmin_ready.py --open` 自動調好）。
+#   - 虛擬手機 + Pikmin Bloom 開著，地圖縮到最小、置中（可先跑 `pikmin_ready.py --open` 自動調好）。
 #   - `loc_setup.sh` 會自動跑，不用自己先跑。
-#   - ADB 已開、venv(cv2)。（擷圖改用 adb screencap，不再需要 macOS 螢幕錄製權限或 cliclick/winid。）
+#   - venv(cv2)。（擷圖改用 adb screencap，不再需要 macOS 螢幕錄製權限或 cliclick/winid。）
 set -uo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-ADB="${BS_ADB:-/Applications/BlueStacks.app/Contents/MacOS/hd-adb}"
-DEV="${BS_ADB_DEV:-127.0.0.1:5555}"
+. "$DIR/device.sh"                       # 設定 ADB、DEV
 PY="$DIR/venv/bin/python"
 MAP_TAP="${PIKMIN_MAP_TAP:-}"           # Pikmin 底部「地圖(鳥瞰)」鈕的 Android 座標；留空=依實際解析度自動換算
-# 擷圖：用 adb 原生 screencap（Android 畫面，無 BlueStacks 外框、解析度無關、不需 macOS 螢幕錄製權限）
-# ⚠️ 舊版用 `screencapture -l<winid>` 抓 Mac 視窗——BlueStacks Air 視窗變小(552px)時菇體像素 < detect 門檻會全部漏抓。
+# 擷圖：用 adb 原生 screencap（Android 畫面，無視窗外框、解析度無關、不需 macOS 螢幕錄製權限）
+# ⚠️ 舊版用 `screencapture -l<winid>` 抓 Mac 視窗——模擬器視窗變小(552px)時菇體像素 < detect 門檻會全部漏抓。
 cap(){ "$ADB" -s "$DEV" exec-out screencap -p > "$1" 2>/dev/null && [ -s "$1" ]; }
 
 COORDS=""; WANT_G=1; WANT_N=1; SLOT="noone"; WAIT=11; OUTDIR=""; START=1; LIMIT=0
@@ -50,13 +49,10 @@ mkdir -p "$OUTDIR"
 CUR="$(mktemp -t scancur).png"   # 暫存截圖（adb screencap 寫入）
 trap 'rm -f "$CUR"' EXIT
 
-"$ADB" connect "$DEV" >/dev/null 2>&1
-if [ "$("$ADB" -s "$DEV" get-state 2>/dev/null)" != "device" ]; then
-  echo "❌ adb 連不上 $DEV（BlueStacks + ADB 有開？）"; exit 3
-fi
+need_device
 "$DIR/loc_setup.sh" >/dev/null 2>&1   # 確保定位測試供應器就緒（gps/network/fused）
 
-# Android 原生解析度（換 BlueStacks/改解析度都自動適應）→ 地圖鈕座標依此比例換算
+# Android 原生解析度（改解析度會自動適應）→ 地圖鈕座標依此比例換算
 read -r SW SH < <("$ADB" -s "$DEV" shell wm size 2>/dev/null | grep -oE '[0-9]+x[0-9]+' | head -1 | tr 'x' ' ')
 : "${SW:=1080}"; : "${SH:=1920}"
 [ -z "$MAP_TAP" ] && MAP_TAP="$(awk -v w="$SW" -v h="$SH" 'BEGIN{printf "%d %d", w*0.547, h*0.943}')"  # 比例校準自 1080x1920 的 591,1810

@@ -76,7 +76,7 @@ flowchart LR
 
 ## 安裝與測試
 
-需要 macOS 13 以上（Apple 晶片）、Python 3.12 以上、Xcode Command Line Tools。掃描功能另外需要 BlueStacks Air。
+需要 macOS 13 以上（Apple 晶片）、Python 3.12 以上、Xcode Command Line Tools。掃描功能另外需要 Android Studio 的模擬器（用 [`engine/create_avd.sh`](engine/create_avd.sh) 建立虛擬手機）。
 
 建立 Python 環境：
 ```bash
@@ -86,7 +86,7 @@ python3 -m venv engine/venv && engine/venv/bin/pip install -r engine/requirement
 ```bash
 swiftc engine/ocr.swift -o engine/ocr
 ```
-執行測試與評估（不需要 BlueStacks）：
+執行測試與評估（不需要模擬器）：
 ```bash
 (cd engine && venv/bin/python -m unittest discover -s tests) && python3 eval/run_eval.py
 ```
@@ -119,4 +119,4 @@ MCP server 的安裝見 [mcp_server/README.md](mcp_server/README.md)。
 
 ## 聲明
 
-非官方的個人學習專案，和 Nintendo、Niantic、BlueStacks 沒有關係，也沒有商業用途。遊戲畫面的權利屬於原權利人，這裡只保留測試與評估需要的截圖。掃描功能會模擬定位，可能違反遊戲的服務條款，帳號有被停權的風險。
+非官方的個人學習專案，和 Nintendo、Niantic、Google 沒有關係，也沒有商業用途。遊戲畫面的權利屬於原權利人，這裡只保留測試與評估需要的截圖。掃描功能會模擬定位，可能違反遊戲的服務條款，帳號有被停權的風險。

@@ -300,7 +300,7 @@ private struct HistoryRow: View {
                         .buttonStyle(.bordered)
                         .controlSize(.small)
                         .disabled(state.isTeleporting || state.isLoopScanning || state.isPruning)
-                        .help("透過 ADB 把這個座標傳到 BlueStacks、移動定位（約 12 秒）")
+                        .help("透過 ADB 把這個座標傳到虛擬手機、移動定位（約 12 秒）")
                     }
                 }
 

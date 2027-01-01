@@ -9,6 +9,10 @@
 
 ---
 
+
+> ⚠️ **2027-01-01 起改用 Android Studio 模擬器**（虛擬手機 `GuguDog_Pixel2`）。BlueStacks 更新後，皮克敏走完 logo 就黑畫面，已移除。
+> 改定位、擷圖的做法不變，只換了 adb 和裝置（見 `engine/device.sh`）；虛擬手機的設定見 `docs/STARTUP_CHECK.md`。下文提到 BlueStacks、`hd-adb`、127.0.0.1:5555、`BS_ADB` 的都是舊環境紀錄。
+
 ## 0. 一句話
 
 **完整巡座標迴圈已串好且驗證**：`engine/scan_coords.sh <coords.txt>` 對每個座標 設定位→截圖→確認畫面→辨識→符合存檔、沒菇刪點。

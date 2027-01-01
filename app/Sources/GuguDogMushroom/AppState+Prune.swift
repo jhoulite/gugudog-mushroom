@@ -38,7 +38,7 @@ extension AppState {
 
     func startPrune() {
         guard !isPruning else { return }
-        guard !isLoopScanning else { log("巡座標掃描進行中（BlueStacks 一次只能做一件事），等它結束或先停止"); return }
+        guard !isLoopScanning else { log("巡座標掃描進行中（虛擬手機一次只能做一件事），等它結束或先停止"); return }
         guard !pruneQueue.isEmpty else { log("剪枝清單是空的"); return }
         if deferUntilStartupCheckDone("剪枝", { [weak self] in self?.startPrune() }) { return }
         isPruning = true
@@ -95,7 +95,7 @@ extension AppState {
         } else {
             try? FileManager.default.removeItem(atPath: out + ".partial")   // 丟掉半成品，原本的表不變
             if code != 0 && !pruneStopRequested {
-                log("⚠️ 剪枝「\(r.name)」異常結束（code \(code)），清單暫停（ADB/BlueStacks 有開？）")
+                log("⚠️ 剪枝「\(r.name)」異常結束（code \(code)），清單暫停（虛擬手機有開嗎？）")
             }
             finishPrune()
         }

@@ -1,18 +1,18 @@
 import Foundation
 
-// MARK: - 啟動檢查（BlueStacks／ADB／皮克敏地圖畫面）
+// MARK: - 啟動檢查（模擬器／虛擬手機／皮克敏地圖畫面）
 extension AppState {
     var isStartupChecking: Bool {
         if case .running = startupCheck { return true }
         return false
     }
 
-    /// 掃描、剪枝、前往正在用 BlueStacks。
-    var isUsingBlueStacks: Bool { isLoopScanning || isPruning || isTeleporting }
+    /// 掃描、剪枝、前往正在用虛擬手機。
+    var isUsingPhone: Bool { isLoopScanning || isPruning || isTeleporting }
 
     func runStartupCheck(open: Bool = false) {
-        guard !isStartupChecking, !isUsingBlueStacks else { return }
-        startupCheck = .running("正在檢查 BlueStacks…")
+        guard !isStartupChecking, !isUsingPhone else { return }
+        startupCheck = .running("正在檢查虛擬手機…")
         let dir = engineDir
         Task.detached {
             let result = StartupCheckEngine.run(engineDir: dir, open: open) { text in
@@ -36,7 +36,7 @@ extension AppState {
     func deferUntilStartupCheckDone(_ name: String, _ action: @escaping () -> Void) -> Bool {
         guard isStartupChecking else { return false }
         afterStartupCheck = action
-        log("正在檢查 BlueStacks，完成後自動開始\(name)")
+        log("正在檢查虛擬手機，完成後自動開始\(name)")
         return true
     }
 }

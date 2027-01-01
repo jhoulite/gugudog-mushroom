@@ -34,7 +34,7 @@ final class ScanLoopEngine {
 
         let pipe = Pipe()
         p.standardOutput = pipe
-        p.standardError = pipe          // set_gps 等進度訊息走 stderr，一起收
+        p.standardError = pipe          // 腳本的進度訊息走 stderr，一起收
         buffer = Data()
 
         pipe.fileHandleForReading.readabilityHandler = { [weak self] h in

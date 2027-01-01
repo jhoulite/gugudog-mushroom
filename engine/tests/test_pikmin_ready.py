@@ -1,4 +1,4 @@
-"""啟動檢查流程測試（假裝置，不碰 BlueStacks）。"""
+"""啟動檢查流程測試（假裝置，不碰虛擬手機）。"""
 import sys
 import unittest
 from pathlib import Path
@@ -17,25 +17,30 @@ class FakeDevice:
     def __init__(self, screen="map", zoom=1.0, centered=True, tilt=0.0, **kw):
         self.screen, self.zoom, self.centered, self.tilt = screen, zoom, centered, tilt
         self.is_installed = kw.get("installed", True)
-        self.adb = kw.get("adb", True)
-        self.running = kw.get("running", True)
+        self.is_created = kw.get("created", True)
+        self.is_running = kw.get("running", True)
+        self.answers = kw.get("answers", True)
         self.app = kw.get("app", PIKMIN)
         self.touch_works = kw.get("touch_works", True)
         self.is_busy = kw.get("busy", False)
         self.sea = kw.get("sea", False)
         self.dies = kw.get("dies", False)
+        self.lost_opens = kw.get("lost_opens", 0)
         self.touches, self.t = [], 0.0
 
     def installed(self): return self.is_installed
-    def adb_enabled(self): return self.adb
-    def bluestacks_running(self): return self.running
-    def connect(self): return bool(self.running and self.adb)
+    def created(self): return self.is_created
+    def running(self): return self.is_running
+    def connect(self): return self.is_running and self.answers
+    def use_fast_network(self): pass
     def foreground(self): return self.app
     def busy(self): return self.is_busy
     def sleep(self, s): self.t += s
     def now(self): return self.t
-    def open_bluestacks(self): self.running, self.app = True, "home"
-    def open_pikmin(self): self.app, self.screen = PIKMIN, "home"
+    def open_phone(self): self.is_running, self.app = True, "home"
+    def open_pikmin(self):
+        self.lost_opens -= 1
+        if self.lost_opens < 0: self.app, self.screen = PIKMIN, "home"
 
     def screenshot(self):
         if self.dies: raise PR.DeviceError("斷線")
@@ -59,7 +64,8 @@ class FakeDevice:
 
 def fake_read(s):
     m = s["screen"] == "map"
-    return {"screen": s["screen"], "recenter": m and not s["centered"], "tilt": s["tilt"] if m else 0.0}
+    return {"screen": s["screen"], "recenter": m and not s["centered"], "tilt": s["tilt"] if m else 0.0,
+            "north": SS.NORTH}
 
 
 def fake_same(a, b):
@@ -86,7 +92,7 @@ class Flow(unittest.TestCase):
             with self.subTest(kw):
                 d = FakeDevice(**kw); r, s = self.run_it(d)
                 self.assertTrue(r["ready"], r)
-                self.assertEqual(s, {"bluestacks": "ok", "adb": "ok", "pikmin": "ok"})
+                self.assertEqual(s, {"emulator": "ok", "phone": "ok", "pikmin": "ok"})
                 self.assertAdjusted(d)
 
     def test_gesture_not_received_is_unknown(self):
@@ -116,28 +122,30 @@ class Flow(unittest.TestCase):
 
     def test_not_installed_stops_there(self):
         r, s = self.run_it(FakeDevice(installed=False))
-        self.assertEqual(s, {"bluestacks": "problem", "adb": "skipped", "pikmin": "skipped"})
+        self.assertEqual(s, {"emulator": "problem", "phone": "skipped", "pikmin": "skipped"})
         self.assertIsNone(r["open_label"])
 
-    def test_adb_off_explains_how(self):
-        for running in (True, False):
-            r, s = self.run_it(FakeDevice(adb=False, running=running))
-            self.assertEqual(s, {"bluestacks": "ok", "adb": "problem", "pikmin": "skipped"})
-            self.assertIn("Android Debug Bridge", r["hint"])
-            self.assertIsNone(r["open_label"])
+    def test_phone_not_created_explains_how(self):
+        r, s = self.run_it(FakeDevice(created=False))
+        self.assertEqual(s, {"emulator": "problem", "phone": "skipped", "pikmin": "skipped"})
+        self.assertIn("create_avd.sh", r["hint"])
 
-    def test_bluestacks_closed_offers_open(self):
+    def test_phone_closed_offers_open(self):
         d = FakeDevice(running=False); r, s = self.run_it(d)
-        self.assertEqual(s, {"bluestacks": "ok", "adb": "ok", "pikmin": "problem"})
-        self.assertIn("BlueStacks", r["open_label"])
-        self.assertFalse(d.running)
+        self.assertEqual(s, {"emulator": "ok", "phone": "problem", "pikmin": "skipped"})
+        self.assertIn("虛擬手機", r["open_label"])
+        self.assertFalse(d.is_running)
+
+    def test_phone_that_never_answers_gives_up(self):
+        r, s = self.run_it(FakeDevice(answers=False))
+        self.assertEqual((s["phone"], s["pikmin"]), ("problem", "skipped"))
 
     def test_pikmin_closed_offers_open(self):
         r, s = self.run_it(FakeDevice(app="home"))
         self.assertEqual((s["pikmin"], r["open_label"]), ("problem", "開啟皮克敏"))
 
     def test_open_continues_to_ready(self):
-        for kw in ({"running": False}, {"app": "home"}):
+        for kw in ({"running": False}, {"app": "home"}, {"running": False, "lost_opens": 2}):
             d = FakeDevice(**kw); r, _ = self.run_it(d, open_apps=True)
             self.assertTrue(r["ready"], r); self.assertAdjusted(d)
 
@@ -146,24 +154,33 @@ class Flow(unittest.TestCase):
         self.assertEqual((r["ready"], s["pikmin"]), (False, "problem"))
 
 
-class Config(unittest.TestCase):
-    def test_adb_setting(self):
-        self.assertIs(PR.parse_adb_enabled('a="1"\nbst.enable_adb_access="1"\n'), True)
-        self.assertIs(PR.parse_adb_enabled('bst.enable_adb_access="0"\nbst.enable_adb_remote_access="1"\n'), False)
-        self.assertIsNone(PR.parse_adb_enabled('bst.enable_adb_remote_access="1"\n'))
+class RealDevice(unittest.TestCase):
+    """不碰虛擬手機，只看送出去的指令。"""
 
-    def test_pinch_fingers_stay_on_one_line_and_lift(self):
-        ev = PR.pinch_events()
-        fingers = {0: [], 1: []}; slot = 0; x = None; lifted = 0
-        for t, c, v in ev:
-            if (t, c) == (3, 47): slot = v
-            elif (t, c) == (3, 53): x = v
-            elif (t, c) == (3, 54): fingers[slot].append((x / 32767 * 1440, v / 32767 * 2560))
-            elif (t, c, v) == (3, 57, 4294967295): lifted += 1
-        self.assertEqual(lifted, 2)
-        import math
-        ang = [math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) for a, b in zip(*fingers.values())]
-        self.assertLess(max(ang) - min(ang), 0.2)
+    def device(self, replies):
+        d = PR.Device(); d.dev = None; d.sent = []
+        def run(args, timeout=15, binary=False):
+            d.sent.append(args)
+            return next((v for k, v in replies.items() if k in " ".join(args)), "")
+        d._run = run
+        return d
+
+    def test_finds_phone_by_name_not_number(self):
+        d = self.device({"devices": "List of devices attached\nemulator-5554\tdevice\nemulator-5556\tdevice\n",
+                         "emulator-5554 emu avd name": "Medium_Phone\r\nOK\r\n",
+                         "emulator-5556 emu avd name": PR.AVD + "\r\nOK\r\n", "boot_completed": "1\n"})
+        self.assertTrue(d.connect()); self.assertEqual(d.dev, "emulator-5556")
+
+    def test_other_phone_is_never_used(self):
+        d = self.device({"devices": "emulator-5554\tdevice\n", "avd name": "Medium_Phone\r\nOK\r\n",
+                         "boot_completed": "1\n"})
+        self.assertFalse(d.connect()); self.assertIsNone(d.dev)
+
+    def test_pinch_scales_and_reports_failure(self):
+        d = self.device({"Pinch": "OK\n"}); d.dev = "emulator-5554"; d._size = (1080, 1920); d.pinch()
+        self.assertIn("Pinch 540 960 420 68 ", d.sent[-1][-1])
+        d = self.device({"Pinch": "Exception"}); d.dev = "emulator-5554"
+        with self.assertRaises(PR.DeviceError): d.pinch()
 
 
 if __name__ == "__main__":

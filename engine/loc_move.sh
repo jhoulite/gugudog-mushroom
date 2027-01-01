@@ -3,8 +3,8 @@
 # 把 Pikmin 的位置移到指定座標（不用飛粒菇、不用剪貼簿）。需先跑過 loc_setup.sh。
 #
 # 純等待版（2026-10-13）：只透過 ADB 設座標，然後「留在 Pikmin 內」等它自己把定位更新過去，
-# **完全不回 BlueStacks 桌面、不背景→前景 toggle、不 open -a BlueStacks**（都不搶 macOS 焦點）。
-#   1) 三個供應器 set-test-provider-location gps/network/fused --accuracy 1（蓋過 BlueStacks 真 GPS）
+# **完全不回 Android 桌面、不背景→前景 toggle、不把模擬器視窗叫到前面**（都不搶 macOS 焦點）。
+#   1) 三個供應器 set-test-provider-location gps/network/fused --accuracy 1（蓋過模擬器自己的 GPS）
 #   2) 等 <等待秒數>，期間每 2 秒重送一次座標：Pikmin 前景時約每 5~8 秒自己輪詢系統定位、地圖自動跳過去+recenter
 # ⚠️ 收斂時間實測：t=6s 還會「延遲一拍」（畫面停在上一個點）→ 連續掃描會漏點；**t≥9s 才穩定正確**。
 #    故等待秒數下限鎖 10s（預設 11s 留餘裕）。要再快只能改回 toggle 版（備份見 PHASE2.md / scratchpad）。
@@ -16,8 +16,7 @@ if [ -z "$LAT" ] || [ -z "$LON" ]; then echo "用法: loc_move.sh <lat> <lon> [�
 MINWAIT="${LOC_MOVE_MINWAIT:-10}"       # 純等待收斂下限；低於此 Pikmin 常還沒更新→漏點
 case "$WAIT" in ''|*[!0-9]*) WAIT=11;; esac
 [ "$WAIT" -lt "$MINWAIT" ] && WAIT="$MINWAIT"
-ADB="${BS_ADB:-/Applications/BlueStacks.app/Contents/MacOS/hd-adb}"
-DEV="${BS_ADB_DEV:-127.0.0.1:5555}"
+. "$(cd "$(dirname "$0")" && pwd)/device.sh"      # 設定 ADB、DEV
 sh(){ "$ADB" -s "$DEV" shell "$@"; }
 
 setloc(){ for p in gps network fused; do
@@ -32,7 +31,7 @@ fused_ok(){
   && awk -v a="$b" -v b="$LON" 'BEGIN{exit !(sprintf("%.3f",a)==sprintf("%.3f",b))}'
 }
 
-# 1) 設位（若 fused 沒蓋過 → BlueStacks 收回了 gps 供應器 → 重新搶一次）
+# 1) 設位（若 fused 沒蓋過 → 供應器被收回了 → 重新搶一次）
 setloc
 if ! fused_ok; then
   for p in gps network fused; do

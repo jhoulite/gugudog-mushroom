@@ -67,7 +67,7 @@ App 用截圖找菇，原本有兩個副作用：
 
 - **入口**：右側「掃描結果」標題列的「🕐 歷史」鈕 → 以 sheet 開 `HistoryView`（`ContentView` 只多 `@State showHistory` + 一顆鈕 + 一個 `.sheet`，最小 diff）。
 - **瀏覽**：列出 `history.records`（縮圖點開檔、座標+複製鈕+**前往鈕**、尺寸徽章、空位狀態、來源/模式/時間）；圖片不存在時退回佔位圖。
-- **前往**：每列座標旁「前往」鈕 → `AppState.goTo(_:)`（同「掃描結果」清單），透過 ADB 把該座標傳到 BlueStacks 移動定位；見 `HANDOFF.md` 2026-10-10「前往」鈕一節。
+- **前往**：每列座標旁「前往」鈕 → `AppState.goTo(_:)`（同「掃描結果」清單），透過 ADB 把該座標傳到虛擬手機移動定位；見 `HANDOFF.md` 2026-10-10「前往」鈕一節。
 - **複選**：每列 checkbox + 頂端「全選/取消全選」。
 - **手動清除**：「刪除選取」`history.delete(ids:)`、「全部清除」`history.clear()`，皆有 `confirmationDialog` 二次確認（連圖片一起刪、不可復原）。
 - **存成座標表**：「存成新座標表…」popover 填 國家/表名/時區 → `createCoordTable`；「加進現有座標表 ▾」Menu 列 `coordTables` → `appendCoords`。無座標的紀錄（現有截圖且檔名無座標）由 `coords(for:)` 自動略過，按鈕在無可匯出座標時 disable。

@@ -1,4 +1,5 @@
 #!/bin/bash
+# ⚠️ 舊版，只適用 BlueStacks＋GPS飛粒菇，2027-01 起已停用。改定位請用 loc_move.sh。
 # set_gps.sh <lat> <lon>
 # 用「GPS飛粒菇」把 BlueStacks 的模擬定位設到指定座標，並「真的停在固定定位中」。
 # 階段 2 的底層積木。流程/坑見 ../PHASE2.md。

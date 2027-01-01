@@ -30,11 +30,11 @@ struct StartupCheckBar: View {
                     if let label = r.openLabel {
                         Button(label) { state.runStartupCheck(open: true) }
                             .buttonStyle(SketchPrimaryButtonStyle())
-                            .disabled(state.isUsingBlueStacks)
+                            .disabled(state.isUsingPhone)
                     }
                     Button("重新檢查") { state.runStartupCheck() }
                         .controlSize(.small)
-                        .disabled(state.isUsingBlueStacks)
+                        .disabled(state.isUsingPhone)
                         .help("會把皮克敏切到地圖、縮到最小並置中")
                 }
                 if let hint = r.hint {

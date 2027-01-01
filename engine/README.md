@@ -4,11 +4,14 @@ Mac App 底層呼叫這裡的程式。先看專案根目錄的 `HANDOFF.md`。
 
 ## 檔案
 - `detect.py` — 主程式（OpenCV 偵測 + 擷取/OCR/停 Surroga 的編排）。**需要 Python venv**。
-- `loc_setup.sh` — **階段 2 定位：一次性設定**（每次 BlueStacks 重開後跑）：建 gps/network/fused 測試供應器。
+- `create_avd.sh` — 建立咕咕狗用的虛擬手機（Pixel 2、Android 13、1080×1920），只要做一次。
+- `device.sh` — 找到虛擬手機，設定 `ADB`、`DEV`，給其他腳本 source。認名稱 `GuguDog_Pixel2`，不會誤用別台。可用 `PIKMIN_ADB`、`PIKMIN_AVD`、`PIKMIN_ADB_DEV` 覆寫。
+- `pinch/` — 兩指縮放的小工具（`Pinch.java` 原始碼、編譯好的 `pinch.jar`）。重編：`javac --release 11 -cp <SDK>/platforms/<版本>/android.jar Pinch.java`，再用 `build-tools/<版本>/d8 --min-api 29 --output pinch.jar Pinch.class`。
+- `loc_setup.sh` — **階段 2 定位：一次性設定**（每次虛擬手機重開後跑；掃描會自動跑）：建 gps/network/fused 測試供應器。
 - `loc_move.sh` — **階段 2 設定位（現用）**：ADB cmd location 把位置設到 `<lat> <lon>` 並讓 Pikmin 移動。不用飛粒菇。
 - `scan_coords.sh` / `scan_filter.py` — 完整巡座標迴圈 / 單張篩選。
 - `prune_coords.sh` / `prune_filter.py` — 座標表剪枝迴圈 / 單張判定。擷圖同樣用 adb screencap。
-- `pikmin_ready.py [--open | --fix-map]` / `screen_state.py` — **App 啟動檢查**：確認 BlueStacks、ADB，並把皮克敏地圖調成縮到最小、置中、朝北。
+- `pikmin_ready.py [--open | --fix-map]` / `screen_state.py` — **App 啟動檢查**：確認模擬器、虛擬手機，並把皮克敏地圖調成縮到最小、置中、朝北。
   按鈕樣板在 `ui_templates/`，測試在 `tests/`（`venv/bin/python -m unittest discover -s tests`）。設計見 `../docs/STARTUP_CHECK.md`。
   `scan_filter.py`／`prune_filter.py` 也用它先確認畫面是置中的地圖，不是就回「畫面不對」，由腳本跑 `pikmin_ready.py --fix-map` 後重試。
 - `calibrate.py` — **每月活動菇自動校準**：讀 `../reference/event_samples/<月份>/` 的樣本(沒人打、菇置中)，
@@ -36,7 +39,7 @@ Mac App 底層呼叫這裡的程式。先看專案根目錄的 `HANDOFF.md`。
 - `event_mushroom.py` — **活動菇圖鑑**：不加參數列出，加名稱或月份就切換（例：`event_mushroom.py 奇異蘑菇`），切換前會備份。
   名稱在 `event_mushrooms.json`，各月設定在 `event_profiles/<月>.json`（目前有 10、11、12 月）。
 - `land_filter.py` — 框選時排除海上的點。純標準庫；資料在 `../reference/geo/ne_10m_land.geojson`。
-- `set_gps.sh` — 舊「GPS飛粒菇」設定位法（已被 loc_move 取代，保留備援）。見 `../PHASE2.md`。
+- （已停用，只適用 BlueStacks）`set_gps.sh` — 舊「GPS飛粒菇」設定位法（已被 loc_move 取代，保留備援）。見 `../PHASE2.md`。
 - `winid.swift` / `winid` — 取 BlueStacks 視窗的 CGWindowID（輸出一個數字）。只有 `detect.py --grab-coord` 和 `set_gps.sh` 會用。
 - `winbounds.swift` / `winbounds` — 取 BlueStacks 視窗的 `X Y W H`（點，左上原點；給 set_gps.sh 算點擊座標）。
 - `ocr.swift` / `ocr` — macOS Vision 文字辨識；輸出每行 `px(x,y) w<寬>\t<文字>`。
@@ -66,7 +69,7 @@ swiftc ocr.swift       -o ocr
 
 ## 階段 2：設定位與完整巡座標迴圈
 ```bash
-# 前置：打開 BlueStacks 和皮克敏，並把地圖調好
+# 前置：打開虛擬手機和皮克敏，並把地圖調好
 engine/venv/bin/python engine/pikmin_ready.py --open
 
 # 建立定位測試供應器（單獨用 loc_move 前才要跑；scan/prune 會自動跑）
@@ -85,7 +88,7 @@ engine/prune_coords.sh <coords.txt> [--wait N] [--out FILE] [--start N] [--limit
 ```
 - `loc_move.sh`：**純等待版**——ADB `cmd location`（gps/network/**fused** + `--accuracy 1`）設座標 → **留在 Pikmin 內等它自己輪詢更新**（預設 11s、下限 10s；**期間每 2 秒重送一次座標**，因為 loc_setup 剛重建供應器時遊戲會漏接第一次）→ 完成。~14s/點。**不需要 GPS飛粒菇。** **不回桌面、不背景→前景、不 open -a BlueStacks → 完全不搶 macOS 焦點。** 收斂需 ≥9s（6s 會延遲一拍漏點，2026-10-13 實測，詳見 PHASE2.md）。
 - `scan_coords.sh`：開頭先自動跑 loc_setup；每點 loc_move → 截圖 → `scan_filter.py` 篩選 → 符合存 `<lat>_<lon>.png`、完全沒菇就刪點；畫面不對就先調回地圖重試，仍不行則保留座標並提醒。
-  - **前置**：BlueStacks + Pikmin 開著、ADB 開、venv(cv2)。地圖要**縮到最小並置中**：App 啟動檢查會調好；從終端機跑時先執行上面的 `pikmin_ready.py`。擷圖改用 adb screencap，**不再需要 macOS 螢幕錄製權限**。detect.py 會先把畫面縮到 1080 寬正規化，解析度無關（BlueStacks Air 1440×2560 也 OK）。
+  - **前置**：虛擬手機 + Pikmin 開著、venv(cv2)。地圖要**縮到最小並置中**：App 啟動檢查會調好；從終端機跑時先執行上面的 `pikmin_ready.py`。擷圖改用 adb screencap，**不再需要 macOS 螢幕錄製權限**。detect.py 會先把畫面縮到 1080 寬正規化，解析度無關（BlueStacks Air 1440×2560 也 OK）。
 - 完整流程、關鍵坑（fused/accuracy、純等待收斂需 ≥9s）：見專案根目錄 **`PHASE2.md` 的「## 1.5 快速定位」**。
 - `set_gps.sh`（舊「GPS飛粒菇」法）保留作備援，scan_coords 已不使用。
 

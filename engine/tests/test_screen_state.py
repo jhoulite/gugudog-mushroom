@@ -45,6 +45,13 @@ class ReadScreen(unittest.TestCase):
         self.assertLess(abs(SS.read_screen(img("map_ready"))["tilt"]), 1.5)
         self.assertGreater(abs(SS.read_screen(img("map_twisted"))["tilt"]), 20)
 
+    def test_compass_follows_status_bar_height(self):
+        s = SS.read_screen(img("map_tall_status_bar"))       # Android Studio 虛擬手機，1080×1920
+        self.assertEqual((s["screen"], s["recenter"]), ("map", False))
+        self.assertLess(abs(s["tilt"]), 1.5)
+        self.assertTrue(20 < s["north"][1] - SS.NORTH[1] < 50, s["north"])
+        self.assertLess(abs(SS.read_screen(img("map_ready"))["north"][1] - SS.NORTH[1]), 6)
+
     def test_smaller_capture_gives_same_answer(self):
         small = cv2.resize(img("map_ready_after_pinch"), (1080, 1920), interpolation=cv2.INTER_AREA)
         s = SS.read_screen(small)

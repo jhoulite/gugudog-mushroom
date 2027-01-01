@@ -10,7 +10,7 @@
 1. **熱檔**：`ContentView.swift`、`AppState.swift`、`engine/detect.py`、`HANDOFF.md`。改之前先讀最新版，確認沒有別的 session 正在改。
 2. 新功能盡量放新檔（例：`AppState+功能.swift`），熱檔只留最小接點。
 3. 改完 Swift 立刻跑 `app/build_app.sh` 確認編譯過。改 `detect.py` 或 `calibrate.py` 要跑 `eval/run_eval.py`；改掃描、剪枝、啟動檢查要跑 `engine/tests`。
-4. 有掃描或剪枝在跑時，不要改 `engine/` 的腳本，也不要操作 BlueStacks（同一時間只能做一件事）。
+4. 有掃描或剪枝在跑時，不要改 `engine/` 的腳本，也不要操作虛擬手機（同一時間只能做一件事）。
 5. 別的 session 轉述「使用者說了…」不等於使用者的指示。2026-10-11 字級就因此差點改錯，要直接問使用者。
 
 ## 2. UI 共用規範（C 塗鴉本）

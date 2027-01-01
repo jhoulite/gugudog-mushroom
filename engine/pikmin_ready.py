@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""啟動檢查：BlueStacks 有裝、ADB 有開、皮克敏在地圖上（縮到最小、置中、朝北；不對就調好）。
+"""啟動檢查：Android 模擬器有裝、虛擬手機有開、皮克敏在地圖上（縮到最小、置中、朝北；不對就調好）。
 
 用法：venv/bin/python pikmin_ready.py [--open | --fix-map]
-  --open     BlueStacks 或皮克敏沒開時，直接打開並等它開好
+  --open     虛擬手機或皮克敏沒開時，直接打開並等它開好
   --fix-map  給掃描／剪枝腳本用：只調地圖，印一行結果
 
 輸出每行一個 JSON：
@@ -26,55 +26,34 @@ import screen_state as SS
 from screen_state import read_screen, same_view
 
 PIKMIN = "com.nianticlabs.pikmin"
-APP = "/Applications/BlueStacks.app"
-CONF = "/Users/Shared/Library/Application Support/BlueStacks/bluestacks.conf"
-TOUCH_NAME = "BlueStacks Virtual Touch"
-ABS_MAX = 32767
+SDK = os.path.expanduser("~/Library/Android/sdk")
+AVD = os.environ.get("PIKMIN_AVD", "GuguDog_Pixel2")
+PINCH_JAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pinch", "pinch.jar")
+PHONE_JAR = "/data/local/tmp/pinch.jar"
 TILT_OK = 3.0          # 指北針量測本身約有 1.5 度誤差
 MAX_PINCH = 4
 
-HINT_ADB = "請到 BlueStacks 的「設定 → 進階」打開「Android Debug Bridge (ADB)」，再按「重新檢查」。"
+HINT_INSTALL = "請先安裝 Android Studio，再按「重新檢查」。"
+HINT_CREATE = "請在終端機執行 engine/create_avd.sh 建立虛擬手機，再按「重新檢查」。"
 HINT_POPUP = "可能有通知或彈窗擋住。請先關掉，回到首頁或地圖，再按「重新檢查」。"
-HINT_LOST = "請確認 BlueStacks 還開著，再按「重新檢查」。"
+HINT_LOST = "請確認虛擬手機還開著，再按「重新檢查」。"
 
 
 class DeviceError(Exception):
-    """和 BlueStacks 的連線出問題。"""
+    """和虛擬手機的連線出問題。"""
 
 
 class Busy(Exception):
-    """掃描、剪枝或移動正在使用 BlueStacks。"""
-
-
-def parse_adb_enabled(conf):
-    m = re.search(r'^bst\.enable_adb_access="(\d)"', conf, re.M)
-    return None if m is None else m.group(1) == "1"
-
-
-def pinch_events(r0=560, r1=90, steps=7):
-    """兩指往中心縮的觸控事件 [(type, code, value)]。兩指必須在同一直線上，否則地圖會被轉歪。"""
-    ev, (dx, dy) = [], (0.75, -0.66)
-    for k in range(steps + 1):
-        r = r0 + (r1 - r0) * k / steps
-        for slot, sign in ((0, -1), (1, 1)):
-            ev.append((3, 47, slot))
-            if k == 0:
-                ev.append((3, 57, 100 + slot))
-            ev.append((3, 53, round((SS.W / 2 + sign * r * dx) / SS.W * ABS_MAX)))
-            ev.append((3, 54, round((SS.H / 2 + sign * r * dy) / SS.H * ABS_MAX)))
-        if k == 0:
-            ev.append((1, 330, 1))
-        ev.append((0, 0, 0))
-    for slot in (0, 1):
-        ev += [(3, 47, slot), (3, 57, 4294967295)]      # 兩指都要放開
-    return ev + [(1, 330, 0), (0, 0, 0)]
+    """掃描、剪枝或移動正在使用虛擬手機。"""
 
 
 class Device:
     def __init__(self):
-        self.adb = os.environ.get("BS_ADB", APP + "/Contents/MacOS/hd-adb")
-        self.dev = os.environ.get("BS_ADB_DEV", "127.0.0.1:5555")
-        self._size = self._touch = None
+        self.adb = os.environ.get("PIKMIN_ADB", SDK + "/platform-tools/adb")
+        self.emulator = SDK + "/emulator/emulator"
+        self.dev = os.environ.get("PIKMIN_ADB_DEV")
+        self._size = None
+        self._pinch_ready = False
 
     sleep = staticmethod(time.sleep)
     now = staticmethod(time.monotonic)
@@ -87,34 +66,43 @@ class Device:
         return r.stdout if binary else r.stdout.decode("utf-8", "replace")
 
     def _shell(self, cmd, timeout=15):
-        return self._run(["-s", self.dev, "shell", cmd], timeout)
+        return self._run(["-s", self.dev or "not-running", "shell", cmd], timeout)
 
     # --- 環境 ---
-    def installed(self): return os.path.exists(self.adb)
+    def installed(self): return os.path.exists(self.adb) and os.path.exists(self.emulator)
 
-    def adb_enabled(self):
-        try:
-            with open(CONF, encoding="utf-8", errors="replace") as f:
-                return parse_adb_enabled(f.read())
-        except OSError:
-            return None
+    def created(self): return os.path.exists(os.path.expanduser(f"~/.android/avd/{AVD}.ini"))
 
-    def bluestacks_running(self):
-        return subprocess.run(["pgrep", "-x", "BlueStacks"], capture_output=True).returncode == 0
+    def running(self):
+        return subprocess.run(["pgrep", "-f", f"qemu-system.*-avd {AVD}( |$)"], capture_output=True).returncode == 0
+
+    def _find(self):
+        """可能同時開著別台虛擬手機，所以認名稱，不認編號。"""
+        for d in re.findall(r"^(emulator-\d+)\s+device$", self._run(["devices"], 8), re.M):
+            if self._run(["-s", d, "emu", "avd", "name"], 8).split("\n")[0].strip() == AVD:
+                return d
+        return None
 
     def connect(self):
         try:
-            self._run(["connect", self.dev], 8)
-            return (self._run(["-s", self.dev, "get-state"], 8).strip() == "device"
-                    and self._shell("getprop sys.boot_completed", 8).strip() == "1")
+            self.dev = self.dev or self._find()
+            return self.dev is not None and self._shell("getprop sys.boot_completed", 8).strip() == "1"
         except DeviceError:
             return False
+
+    def use_fast_network(self):
+        """模擬的 Wi-Fi 很慢、常查不到網址；關掉就會走模擬行動網路（一樣是用 Mac 的網路）。"""
+        if self._shell("settings get global wifi_on").strip() == "1":
+            self._shell("svc wifi disable")
 
     def busy(self):
         pat = r"^[^ ]*bash .*(scan_coords|prune_coords|loc_move|set_gps)\.sh"
         return subprocess.run(["pgrep", "-f", pat], capture_output=True).returncode == 0
 
-    def open_bluestacks(self): subprocess.run(["open", "-a", APP], capture_output=True, timeout=15)
+    def open_phone(self):
+        # 不存快照：完整開機只要約 15 秒，關機存快照反而要更久
+        subprocess.Popen([self.emulator, "-avd", AVD, "-no-snapshot"], stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 
     # --- 皮克敏 ---
     def foreground(self):
@@ -125,7 +113,7 @@ class Device:
         self._shell(f"monkey -p {PIKMIN} -c android.intent.category.LAUNCHER 1")
 
     def screenshot(self):
-        data = self._run(["-s", self.dev, "exec-out", "screencap", "-p"], 15, binary=True)
+        data = self._run(["-s", self.dev or "not-running", "exec-out", "screencap", "-p"], 15, binary=True)
         img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR) if data else None
         if img is None:
             raise DeviceError("截圖失敗")
@@ -137,12 +125,16 @@ class Device:
         self._shell(f"input tap {round(at[0] * w / SS.W)} {round(at[1] * h / SS.H)}")
 
     def pinch(self):
-        if self._touch is None:
-            m = re.search(r"add device \d+: (\S+)\s+name:\s+\"" + TOUCH_NAME, self._shell("getevent -pl"))
-            if not m:
-                raise DeviceError("找不到 BlueStacks 的觸控裝置")
-            self._touch = m.group(1)
-        self._shell("\n".join(f"sendevent {self._touch} {t} {c} {v}" for t, c, v in pinch_events()), 20)
+        """兩指往中心縮（地圖縮小）。Android 內建指令只有單指，所以用 pinch/Pinch.java。"""
+        if not self._pinch_ready:
+            self._run(["-s", self.dev, "push", PINCH_JAR, PHONE_JAR])
+            self._pinch_ready = True
+        w, h = self._size or (SS.W, SS.H)
+        k = w / SS.W
+        out = self._shell(f"CLASSPATH={PHONE_JAR} app_process / Pinch "
+                          f"{w / 2:.0f} {h / 2:.0f} {560 * k:.0f} {90 * k:.0f} 250", 20)
+        if "OK" not in out:
+            raise DeviceError("縮放手勢沒有送達")
 
 
 # --- 流程 ---
@@ -181,7 +173,7 @@ def prepare_map(dev, say, load_timeout=4):
     def settle():
         nonlocal img, s
         if abs(s["tilt"]) > TILT_OK:
-            _touch(dev, dev.tap, SS.NORTH)
+            _touch(dev, dev.tap, s["north"])
             img, s = _wait_until(dev, lambda s: abs(s["tilt"]) <= TILT_OK, 3)
         if s["recenter"]:
             _touch(dev, dev.tap, SS.RECENTER)
@@ -218,59 +210,62 @@ def fix_map(dev):
     try:
         return prepare_map(dev, lambda _t: None)[:2]
     except DeviceError:
-        return "problem", "和 BlueStacks 的連線中斷"
+        return "problem", "和虛擬手機的連線中斷"
 
 
 def run(dev, open_apps, say):
-    items = {"bluestacks": ("skipped", "BlueStacks"), "adb": ("skipped", "ADB"), "pikmin": ("skipped", "皮克敏畫面")}
+    items = {"emulator": ("skipped", "Android 模擬器"), "phone": ("skipped", "虛擬手機"),
+             "pikmin": ("skipped", "皮克敏畫面")}
 
     def result(hint=None, open_label=None):
         return {"event": "result", "ready": all(v[0] == "ok" for v in items.values()),
                 "items": [{"id": k, "state": v[0], "text": v[1]} for k, v in items.items()],
                 "hint": hint, "open_label": open_label}
 
-    say("正在檢查 BlueStacks…")
+    say("正在檢查虛擬手機…")
     if not dev.installed():
-        items["bluestacks"] = "problem", "沒有安裝 BlueStacks"
-        return result("請先安裝 BlueStacks Air，再按「重新檢查」。")
-    items["bluestacks"] = "ok", "BlueStacks 已安裝"
+        items["emulator"] = "problem", "沒有安裝 Android 模擬器"
+        return result(HINT_INSTALL)
+    if not dev.created():
+        items["emulator"] = "problem", "還沒建立虛擬手機"
+        return result(HINT_CREATE)
+    items["emulator"] = "ok", "模擬器已安裝"
 
-    running, connected = dev.bluestacks_running(), False
-    if running:
+    connected = False
+    if dev.running():
         connected = dev.connect()
-    if not connected and dev.adb_enabled() is False:
-        items["adb"] = "problem", "ADB 沒開"
-        return result(HINT_ADB)
-    if not running:
-        if dev.adb_enabled():
-            items["adb"] = "ok", "ADB 已開"
-        else:
-            items["adb"] = "unknown", "還無法確認 ADB"
-        if not open_apps:
-            items["pikmin"] = "problem", "BlueStacks 沒開"
-            return result(open_label="開啟 BlueStacks 和皮克敏")
-        say("正在開啟 BlueStacks…")
-        dev.open_bluestacks()
+    elif not open_apps:
+        items["phone"] = "problem", "虛擬手機沒開"
+        return result(open_label="開啟虛擬手機和皮克敏")
+    else:
+        say("正在開啟虛擬手機…")
+        dev.open_phone()
     if not connected:
         end = dev.now() + (120 if open_apps else 15)      # 剛開機時要等一下才連得上
         while not (connected := dev.connect()) and dev.now() < end:
             dev.sleep(2)
     if not connected:
-        items["adb"] = "problem", "連不上 BlueStacks"
-        return result("BlueStacks 可能還在開機，請等它開好再按「重新檢查」。還是不行的話，把 BlueStacks 關掉重開。")
-    items["adb"] = "ok", "ADB 已開"
+        items["phone"] = "problem", "連不上虛擬手機"
+        return result("虛擬手機可能還在開機，請等它開好再按「重新檢查」。還是不行的話，把虛擬手機關掉重開。")
+    items["phone"] = "ok", "虛擬手機已開"
 
     if dev.busy():
         items["pikmin"] = "skipped", "掃描或移動進行中，先不檢查畫面"
         return result()
     try:
+        dev.use_fast_network()
         load_timeout = 4
         if dev.foreground() != PIKMIN:
             if not open_apps:
                 items["pikmin"] = "problem", "皮克敏沒開"
                 return result(open_label="開啟皮克敏")
-            say("正在開啟皮克敏…")
+            say("正在開啟皮克敏…（遊戲跳出安全提醒時，請按「確定」）")
+            end = dev.now() + 30
             dev.open_pikmin()
+            while dev.foreground() != PIKMIN and dev.now() < end:
+                dev.sleep(3)                                  # 虛擬手機剛開好時，開啟指令可能會被吃掉
+                if dev.foreground() != PIKMIN:
+                    dev.open_pikmin()
             load_timeout = 90
         state, text, hint = prepare_map(dev, say, load_timeout)
         items["pikmin"] = state, text
@@ -279,7 +274,7 @@ def run(dev, open_apps, say):
         items["pikmin"] = "skipped", "掃描或移動進行中，先不檢查畫面"
         return result()
     except DeviceError:
-        items["pikmin"] = "problem", "和 BlueStacks 的連線中斷"
+        items["pikmin"] = "problem", "和虛擬手機的連線中斷"
         return result(HINT_LOST)
 
 

@@ -13,14 +13,13 @@
 #   --limit N     最多處理 N 個座標（預設全部）
 #
 # 定位：用 ADB cmd location（loc_move.sh），約 12-15s/點。前置同 scan_coords：
-#   BlueStacks + Pikmin 開著且在俯視地圖；ADB 已開；venv(cv2)。loc_setup 會自動跑。
+#   虛擬手機 + Pikmin 開著且在俯視地圖；venv(cv2)。loc_setup 會自動跑。
 # ⚠️ 剪枝本身跟掃描一樣要逐點巡座標(每點~12-15s)。好處是精簡表可重複用於正式掃描。
 #   「沒菇」較穩定(活動期間位置固定)；「熱門」有時效(人數會變)，精簡表別放太久。
 set -uo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-ADB="${BS_ADB:-/Applications/BlueStacks.app/Contents/MacOS/hd-adb}"
-DEV="${BS_ADB_DEV:-127.0.0.1:5555}"
+. "$DIR/device.sh"                       # 設定 ADB、DEV
 PY="$DIR/venv/bin/python"
 MAP_TAP="${PIKMIN_MAP_TAP:-}"           # Pikmin 底部「地圖(鳥瞰)」鈕的 Android 座標；留空=依實際解析度自動換算
 # 擷圖和 scan_coords.sh 相同：adb screencap。舊版抓 Mac 視窗，視窗小時菇會全部漏抓 → 座標被誤刪
@@ -49,10 +48,7 @@ CUR="$(mktemp -t prunecur).png"
 PART="${OUT}.partial"
 trap 'rm -f "$CUR"' EXIT
 
-"$ADB" connect "$DEV" >/dev/null 2>&1
-if [ "$("$ADB" -s "$DEV" get-state 2>/dev/null)" != "device" ]; then
-  echo "❌ adb 連不上 $DEV（BlueStacks + ADB 有開？）"; exit 3
-fi
+need_device
 "$DIR/loc_setup.sh" >/dev/null 2>&1   # 確保定位測試供應器就緒
 read -r SW SH < <("$ADB" -s "$DEV" shell wm size 2>/dev/null | grep -oE '[0-9]+x[0-9]+' | head -1 | tr 'x' ' ')
 : "${SW:=1080}"; : "${SH:=1920}"

@@ -5,7 +5,7 @@
 > https://claude.ai/code/artifact/fc67c527-202e-44bf-ab52-861ea7390436
 
 ## 1. 概述與目標
-一個 macOS 原生 App，自動在 BlueStacks（Pikmin Bloom）裡巡掃指定地理範圍，找出「可打的當月活動菇」並記錄座標。
+一個 macOS 原生 App，自動在 Android 虛擬手機（Pikmin Bloom）裡巡掃指定地理範圍，找出「可打的當月活動菇」並記錄座標。
 
 原本流程分散在 Surroga（自動定位）和多個 `.command` 腳本；這個 App 把它們整合成單一介面：選範圍或城市 → 設定篩選條件 → 按一下開始掃描 → 結果以清單呈現。供個人使用。
 
@@ -38,12 +38,12 @@
 尺寸門檻以圖寬 1080 計，和解析度無關，但和地圖縮放有關，所以地圖一律縮到最小。細節見 `HANDOFF.md` 第 3 節。
 
 ## 4. 掃描引擎（取代 Surroga）
-每個座標的迴圈：**設定定位 → 等待載入 → 截圖 → 確認畫面 → 辨識**；符合尺寸與空位就記錄截圖與座標，然後換下一個，直到清單跑完。全部透過 BlueStacks 的 ADB，不搶滑鼠和鍵盤，可以邊掃邊做別的事。
+每個座標的迴圈：**設定定位 → 等待載入 → 截圖 → 確認畫面 → 辨識**；符合尺寸與空位就記錄截圖與座標，然後換下一個，直到清單跑完。全部透過虛擬手機的 ADB，不搶滑鼠和鍵盤，可以邊掃邊做別的事。
 
 - **設定定位**：`engine/loc_move.sh <lat> <lon>`，用 Android 內建的測試定位（`cmd location`）。等待期間每 2 秒重送一次，每點約 14 秒。細節與坑見 **PHASE2.md**。
 - **完整迴圈**：`engine/scan_coords.sh <coords.txt>`。符合的存成 `<lat>_<lon>.png`；確定沒菇的點從清單拿掉。
 - **畫面不對時**：步行、首頁、沒置中會自動調回地圖重試；有彈窗時不亂點，保留座標並提醒。
-- **前置**：App 啟動檢查會確認 BlueStacks、ADB，並把地圖調成縮到最小、置中。見 `docs/STARTUP_CHECK.md`。
+- **前置**：App 啟動檢查會確認模擬器、虛擬手機，並把地圖調成縮到最小、置中。見 `docs/STARTUP_CHECK.md`。
 
 ## 5. 資料與座標總表
 - **座標格式**：`緯度, 經度`，內建表統一 3 位小數（例 `45.475, 141.900`），支援負數。
@@ -62,7 +62,7 @@
 ## 7. 技術架構
 - **介面**：SwiftUI（macOS）；地圖用 MapKit。
 - **偵測引擎**：Python + OpenCV（`detect.py`、`screen_state.py`）；人數用 Vision（`ocr`）。
-- **自動化**：BlueStacks ADB（`hd-adb`，127.0.0.1:5555）負責設定位、擷圖、點擊。
+- **自動化**：Android Studio 模擬器的 `adb`（虛擬手機 `GuguDog_Pixel2`）負責設定位、擷圖、點擊。
 - **權限**：App 只需要定位／地圖。舊工具（`.command`、`set_gps.sh`）才需要螢幕錄製、自動化、輔助使用。
 - **打包**：`app/build_app.sh` 產生 `.app` 並簽章；App 執行時直接讀專案的 `engine/`，改 Python 或 shell 不用重新打包。
 

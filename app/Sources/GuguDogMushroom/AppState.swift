@@ -38,17 +38,17 @@ final class AppState: ObservableObject {
     /// 等待以外每點還要花的秒數（設定位＋擷圖＋辨識），估時用；實測每點約 14 秒（等 10 秒時）。
     static let loopOverhead = 4
     /// 掃描區塊底部的說明（大範圍搜尋、框選找菇共用）。
-    static let scanHint = "BlueStacks 和皮克敏要開著，地圖縮到最小並置中；按最上方的「重新檢查」會自動調好。掃描時別動 BlueStacks。符合的會即時出現在右側。"
+    static let scanHint = "虛擬手機和皮克敏要開著，地圖縮到最小並置中；按最上方的「重新檢查」會自動調好。掃描時別動虛擬手機。符合的會即時出現在右側。"
     @Published var loopWait: Int {
         didSet { UserDefaults.standard.set(loopWait, forKey: Keys.loopWait) }
     }
     private let loopEngine = ScanLoopEngine()
 
-    // 「前往」：把某座標透過 ADB(loc_move.sh) 傳到 BlueStacks 位移（結果清單「前往」鈕用；邏輯在 AppState+GoTo.swift）
+    // 「前往」：把某座標透過 ADB(loc_move.sh) 傳到虛擬手機位移（結果清單「前往」鈕用；邏輯在 AppState+GoTo.swift）
     @Published var isTeleporting = false
     @Published var teleportingCoord: String?
 
-    // 啟動檢查（BlueStacks／ADB／皮克敏地圖畫面；邏輯在 AppState+StartupCheck.swift）
+    // 啟動檢查（模擬器／虛擬手機／皮克敏地圖畫面；邏輯在 AppState+StartupCheck.swift）
     @Published var startupCheck: StartupCheckState = .idle
     @Published var afterStartupCheck: (() -> Void)?     // 檢查中按下的動作，結束後執行
 
@@ -430,7 +430,7 @@ final class AppState: ObservableObject {
 
     func startCoordScan() {
         guard !isLoopScanning else { return }
-        guard !isPruning else { log("剪枝進行中（BlueStacks 一次只能做一件事），等它結束或先停止"); return }
+        guard !isPruning else { log("剪枝進行中（虛擬手機一次只能做一件事），等它結束或先停止"); return }
         guard let region = selectedRegion else { log("請先在『選範圍』選一個城市/地區"); return }
         guard !selectedSizes.isEmpty else { log("請至少選一個尺寸"); return }
         if deferUntilStartupCheckDone("掃描", { [weak self] in self?.startCoordScan() }) { return }
