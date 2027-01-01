@@ -27,7 +27,7 @@ HSplitView                 ← 左右分欄，預設 7:3，可拖，左欄 30%�
 | 5 | `CoordTablesBox`（我的座標表） | | ✅ | `ContentView.swift` |
 | 6 | `ScreenshotFolderBox`、`StaticScanBox`（截圖資料夾、掃描現有截圖） | ✅ | ✅ | `ContentView.swift` |
 | 7 | `EventSampleBox`（活動菇樣本） | ✅ | ✅ | `EventSampleView.swift` |
-| 8 | `EngineSettingsBox`（引擎設定） | ✅ | ✅ | `ContentView.swift` |
+| 8 | `EngineSettingsBox`（引擎設定） | 隱藏 | 隱藏 | `ContentView.swift`；要顯示就把 `AppState.showEngineSettings` 改成 `true` |
 
 另開的視窗（sheet）：歷史掃到菇 `HistoryView`、活動菇樣本 `EventSampleSheet`、匯入座標表。
 

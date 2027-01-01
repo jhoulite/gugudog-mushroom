@@ -64,7 +64,8 @@ final class AppState: ObservableObject {
     var pruneStopRequested = false
     let pruneEngine = PruneEngine()
 
-    // 引擎設定
+    // 引擎設定（介面平常隱藏，要看時把 showEngineSettings 改成 true）
+    static let showEngineSettings = false
     @Published var engineDir: String { didSet { UserDefaults.standard.set(engineDir, forKey: Keys.engineDir) } }
 
     // 座標表（階段 2 用）
@@ -153,7 +154,9 @@ final class AppState: ObservableObject {
 
     init() {
         let d = UserDefaults.standard
-        self.engineDir = d.string(forKey: Keys.engineDir) ?? AppState.defaultEngineDir
+        // 以前指定過的資料夾如果已經不在，就改用預設位置（介面隱藏後，使用者沒辦法自己改回來）
+        let savedEngine = d.string(forKey: Keys.engineDir).flatMap { DetectEngine.check(engineDir: $0).script ? $0 : nil }
+        self.engineDir = savedEngine ?? AppState.defaultEngineDir
         // 舊版可存 3～9，讀進來時夾到現在的範圍；沒存過（0）就是下限 10
         self.loopWait = min(max(d.integer(forKey: Keys.loopWait), Self.loopWaitRange.lowerBound), Self.loopWaitRange.upperBound)
         if let p = d.string(forKey: Keys.lastFolder) { self.folder = URL(fileURLWithPath: p) }
@@ -203,7 +206,8 @@ final class AppState: ObservableObject {
     }
 
     /// 預設 engine 資料夾：.app 在專案的 app/ 裡，engine/ 在它的上一層。
-    /// App 被搬到別處時這個路徑會不存在，「引擎設定」會顯示找不到，由使用者自己指定。
+    /// App 被搬到別處時這個路徑會不存在，啟動檢查會說明怎麼處理。
+    nonisolated static let engineHint = "請確認 App 放在專案的 app 資料夾裡，再到終端機執行專案裡的 setup.sh。"
     static var defaultEngineDir: String {
         Bundle.main.bundleURL
             .deletingLastPathComponent()      // 去掉 .app

@@ -38,7 +38,7 @@ swift build && swift run    # 或 open Package.swift 用 Xcode 開
 視窗頂端用 segmented control 切換兩種模式（`AppMode`，預設且每次啟動都停在「框選找菇」）：
 - **框選找菇**（default）：MapKit 地圖拉矩形框選 → 產生座標表（中心往外・順時針・間距依密度，預設 0.006）→ 可選「只留陸地（排除海上）」→ 直接巡座標掃描。✅ **已實作**（見 `../docs/BOX_SELECT.md`）。
 - **大範圍搜尋**：城市/地區清單「選範圍」+「我的座標表」匯入 +「巡座標掃描」（階段 2 的完整巡座標流程）。
-- 共用（兩模式都在）：啟動檢查狀態列、尺寸/空位篩選、截圖資料夾分析（掃描現有截圖 + 自動監控）、活動菇樣本、引擎設定。
+- 共用（兩模式都在）：啟動檢查狀態列、尺寸/空位篩選、截圖資料夾分析（掃描現有截圖 + 自動監控）、活動菇樣本。
 
 ## 視覺風格（C 塗鴉本，已套入 2026-10-11）
 - **C 塗鴉本皮已套入** ContentView/MapSelectView/HistoryView。做法＝低 churn 全域樣式：新檔 `Sources/GuguDogMushroom/SketchSkin.swift`，各畫面根部掛 `.sketchSkin()`（紙底＋筆記本點陣＋手繪框卡片＋靛藍字＋珊瑚 tint）；sheet 另掛並傳 `bg:`（如 `readingBg #F7F2E6`）。
@@ -67,7 +67,7 @@ swift build && swift run    # 或 open Package.swift 用 Xcode 開
 - **活動菇樣本**（`EventSamples.swift` + `EventSampleView.swift`，2026-11-02）：Pikmin 每月活動菇長相會換，`detect.py` 的色域/尺寸要跟著當月調整。此區塊按「管理活動菇樣本…」開 sheet，可**直接上傳當月截圖**；sheet 裡逐欄標明要上傳怎樣狀態的菇（**尺寸 巨大/一般、人數/沒人打 N=0、有人打**），並顯示上次活動的參考縮圖。上傳的圖複製到 `reference/event_samples/<YYYY-MM>/<slot>.<ext>` 並寫 `manifest.json`。
   - **一鍵自動校準**：sheet 底部「用樣本重新校準偵測」→ 跑 `engine/calibrate.py`，從樣本自動學出這個月活動菇的帽色域與尺寸門檻、寫成 `engine/mushroom_profile.json`，`detect.py` 下次偵測就自動套用。**每月換菇只要重新上傳＋按一下，不用改程式、不用找 AI。** 旁邊「目前偵測：<月份>」顯示生效中的設定；沒有 profile 時 detect 用萬聖節橘預設（向後相容）。邏輯在 `CalibrateEngine`（`EventSamples.swift`）。
   - ⚠️ 這顆按鈕會**直接覆蓋使用中的設定**，不備份、也不收進圖鑑。活動菇每年同樣 12 種，已校準過的月份請改用圖鑑切換（目前沒有介面）：`engine/venv/bin/python engine/event_mushroom.py 奇異蘑菇`。
-- **引擎設定**：顯示 venv/detect.py 是否就緒、可變更 engine 資料夾路徑。
+- **引擎設定**（2027-01-01 起平常隱藏，把 `AppState.showEngineSettings` 改成 `true` 再打包就會出現）：顯示 venv/detect.py 是否就緒、可變更 engine 資料夾路徑。
 
 ## 巡座標掃描（階段 2，已整合進 UI）
 - 左側「巡座標掃描」區塊：選好「選範圍」的城市/地區 → 設每點等待秒數 → 按「開始巡座標掃描」。等待秒數可選 10～20、預設 10（引擎最少等 10 秒；以前存的 3～9 會自動變成 10）。加上截圖和辨識，每點約「等待秒數＋4 秒」。

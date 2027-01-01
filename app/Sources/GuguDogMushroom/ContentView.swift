@@ -64,11 +64,11 @@ private struct ControlPanel: View {
                     CoordTablesBox()
                 }
 
-                // 共用工具：分析現有截圖 + 活動菇樣本 + 引擎設定
+                // 共用工具：分析現有截圖 + 活動菇樣本
                 ScreenshotFolderBox()
                 StaticScanBox()
                 EventSampleBox()
-                EngineSettingsBox()
+                if AppState.showEngineSettings { EngineSettingsBox() }
 
                 Spacer(minLength: 0)
             }
@@ -656,6 +656,7 @@ private struct CoordTablesBox: View {
     }
 }
 
+/// 很少用到，平常不顯示。要用時把 `AppState.showEngineSettings` 改成 true 再重新打包。
 private struct EngineSettingsBox: View {
     @EnvironmentObject var state: AppState
 

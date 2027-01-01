@@ -28,7 +28,7 @@ enum DetectEngine {
         let fm = FileManager.default
 
         guard fm.fileExists(atPath: script.path) else {
-            throw EngineError(message: "找不到 detect.py：\n\(script.path)\n請到「引擎設定」確認 engine 資料夾路徑。")
+            throw EngineError(message: "找不到 detect.py：\n\(script.path)\n\(AppState.engineHint)")
         }
         guard fm.fileExists(atPath: python.path) else {
             throw EngineError(message:

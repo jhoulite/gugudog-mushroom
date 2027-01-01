@@ -27,7 +27,7 @@ extension AppState {
         let move = URL(fileURLWithPath: dir).appendingPathComponent("loc_move.sh")
         let setup = URL(fileURLWithPath: dir).appendingPathComponent("loc_setup.sh")
         guard FileManager.default.fileExists(atPath: move.path) else {
-            log("⚠️ 找不到 loc_move.sh：\(move.path)（請到「引擎設定」確認 engine 資料夾）")
+            log("⚠️ 找不到 loc_move.sh：\(move.path)。\(AppState.engineHint)")
             return
         }
 

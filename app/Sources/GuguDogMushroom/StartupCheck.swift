@@ -38,7 +38,7 @@ enum StartupCheckEngine {
         let python = DetectEngine.pythonURL(engineDir: engineDir)
         let script = URL(fileURLWithPath: engineDir).appendingPathComponent("pikmin_ready.py")
         for url in [python, script] where !FileManager.default.fileExists(atPath: url.path) {
-            return .failed("找不到 \(url.path)，請到「引擎設定」確認 engine 資料夾。")
+            return .failed("找不到 \(url.path)。\(AppState.engineHint)")
         }
 
         let p = Process()
